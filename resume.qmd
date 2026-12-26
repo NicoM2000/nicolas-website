@@ -1,13 +1,15 @@
 ---
-title: Resume
+title: Résumé
+toc-depth: 2
 format: html
 ---
 
-## 🎓 Education
+## Education
 
-**Bachelor of Business (Honours) \| Accounting**\
-*Queensland University of Technology (QUT), Brisbane*\
-Jul 2024 – Jul 2027 \| International Merit Scholarship
+### Bachelor of Business (Honours) \| Accounting
+
+[Queensland University of Technology (QUT), Brisbane]{.organisation}\
+[Jul 2024 – Jul 2027 \| International Merit Scholarship]{.entry-date}
 
 - Graduated with Distinction for the Bachelor of Business (Accounting) - July 2026
 
@@ -37,7 +39,7 @@ Jul 2024 – Jul 2027 \| International Merit Scholarship
 
   - Calculate a range of financial ratios for a client, compare these against the budget, investigate and explain variances and prepare a one-page financial dashboard for presentation to a client.
 
-- [**Research Project**]{.underline}: *Are Sensitivity Disclosures Timely and Market-Relevant? Evidence from ASX-Listed Firms*, investigates whether such disclosures made by listed companies can provide investors and other financial statement users with relevant and timely information regarding the economic realities of goodwill-bearing cash-generating units
+- [**Research Project**]{.underline} — *The Informational Value of Goodwill Impairment Sensitivity Disclosures: Evidence from Australia*. I examine whether the presence and severity of warnings in ASX-listed firms’ sensitivity disclosures are associated with subsequent goodwill impairments, and whether the relationship between reported goodwill and share prices differs between firms with and without warnings.
 
 - *Achievements & Extra-curriculars*:
 
@@ -51,9 +53,10 @@ Jul 2024 – Jul 2027 \| International Merit Scholarship
 
   - QUT Accountancy Student Association (QUTASA) - Vice President\
 
-**Cert. III, IV & Diploma \| Accounting & Bookkeeping**\
-*TAFE Queensland, Brisbane*\
-Feb 2023 – Jun 2024
+### Cert. III, IV & Diploma \| Accounting & Bookkeeping
+
+[TAFE Queensland, Brisbane]{.organisation}\
+[Feb 2023 – Jun 2024]{.entry-date}
 
 - *BAS Agent Skillset*: BAS, IAS, PAYG Withholding, PAYG Instalments, Payroll, FBT, LCT, FTC, WET
 
@@ -61,9 +64,10 @@ Feb 2023 – Jun 2024
 
 - *Achievements*: Graduate of the Year 2023 & 2024 Double Award
 
-**Advanced Federal Diploma \| Hospitality Management**\
-*VATEL Switzerland*\
-Aug 2018 – Mar 2021
+### Advanced Federal Diploma \| Hospitality Management
+
+[VATEL Switzerland]{.organisation}\
+[Aug 2018 – Mar 2021]{.entry-date}
 
 - *Courses*: Marketing, Financial Management & Cost Control, Human Resources, IT, Tourism Economics, Swiss Taxation, Hospitality Sales, Multicultural Management, Mandarin, Spanish
 
@@ -73,24 +77,12 @@ Aug 2018 – Mar 2021
 
 - *Achievements*: Triple Awards for Best Student in Swiss Taxation, Human Resources & Capstone Business Project (in charge of Finance)
 
-------------------------------------------------------------------------
+## Professional Experience
 
-## 📂 Certifications
+### Business Advisory Intern
 
-- Grant Thornton - Audit Simulation on Forage
-- KPMG - Data Analytics Job Simulation on Forage
-- Google - Data Analytics Specialisation Certificate
-- Xero - Level 3 & Payroll Certified
-- CFA Institute Investment Foundations**®** Certificate
-- Bloomberg Finance Fundamentals, Market Concepts and Environmental Social Governance Certificates
-- West Virginia University - Forensic Accounting and Fraud Examination
-
-------------------------------------------------------------------------
-
-## 👨‍💼 Professional Experience
-
-**Business Advisory Intern – Vincents, Brisbane**\
-Nov – Dec 2025
+[Vincents, Brisbane]{.organisation}\
+[Nov – Dec 2025]{.entry-date}
 
 Under QUT's Work-Integrated Learning Program, I gained hands-on exposure in preparing:
 
@@ -100,31 +92,38 @@ Under QUT's Work-Integrated Learning Program, I gained hands-on exposure in prep
 - Workpapers to a quality standard set by the Division
 - Alignment Journals and other adjustments
 
-**Bookkeeping Intern – Link Advisors, Brisbane**\
-Jan – Apr 2024
+### Bookkeeping Intern
+
+[Link Advisors, Brisbane]{.organisation}\
+[Jan – Apr 2024]{.entry-date}
 
 - Performed A/P and A/R reconciliations, ensuring accurate supplier and customer balances
 - Managed automation rules in Dext and Hubdoc to streamline document capture and coding
 - Supported BAS and IAS reconciliation and lodgement processes
 - Reviewed payroll, including timesheets, data entry, and payroll reconciliation
 
-**Tutor – Lingua Franca School, Brisbane**\
-Jun 2023 – Apr 2024
+### Tutor
+
+[Lingua Franca School, Brisbane]{.organisation}\
+[Jun 2023 – Apr 2024]{.entry-date}
 
 - Delivered private and group French lessons to adult learners, from Beginner to Advanced levels.
 - Tutored students preparing for the DELF exam.
 - Created and reviewed course materials.
 
-**Front Office All-Rounder – Marriott Hotel, Brisbane**\
-Aug – Oct 2022\
--Working Holiday Visa-
+### Front Office All-Rounder
+
+[Marriott Hotel, Brisbane]{.organisation}\
+[Aug – Oct 2022 · Working Holiday Visa]{.entry-date}
 
 - Performed check-ins and check-outs as per Marriott standards of procedures.
 - Addressed customer inquiries over the switchboard and liaised with other departments.
 - Prepared VIP amenities prior to guest arrival.
 
-**Finance Trainee – Sofitel Saigon Plaza, Vietnam**\
-May – Jul 2022
+### Finance Trainee
+
+[Sofitel Saigon Plaza, Vietnam]{.organisation}\
+[May – Jul 2022]{.entry-date}
 
 - Administered credit control over 40 accounts receivable daily.
 - Arranged payment plan with creditors to optimise collection.
@@ -134,8 +133,10 @@ May – Jul 2022
 - Prepared credit meetings.
 - Ensured proper financial record classification as per Accor standards.
 
-**F&B Management Trainee – Sofitel Saigon Plaza, Vietnam**\
-Feb – Jul 2020
+### F&B Management Trainee
+
+[Sofitel Saigon Plaza, Vietnam]{.organisation}\
+[Feb – Jul 2020]{.entry-date}
 
 - Coordinated reopening project of the Hotel’s gastronomic restaurant.
 - Implemented rebranding as “Bistro le 17”; presented project to management and owner.
@@ -143,22 +144,27 @@ Feb – Jul 2020
 - Conducted competitor survey and analysis.
 - Created and conducted staff training.
 
-**F&B Intern – President Wilson Hotel, Switzerland**\
-Feb – Jul 2020
+### F&B Intern
+
+[President Wilson Hotel, Switzerland]{.organisation}\
+[Feb – Jul 2020]{.entry-date}
 
 - Provided high-class service for “Bayview” restaurant (1\* Michelin, 17/20 Gault&Millau).
 - Delivered VIP services as a Room service attendant for the Presidential Suite.
 
-**Professional Placement – Vatel Hotel, Switzerland**\
-2018 – 2021 (Casual)
+### Professional Placement
+
+[Vatel Hotel, Switzerland]{.organisation}\
+[2018 – 2021 (Casual)]{.entry-date}
 
 - Operations across all the Hotel's Departments, shift leader for junior students.
 
-------------------------------------------------------------------------
+## Volunteering
 
-## 🙌 Volunteering
+### Vice-President
 
-**Vice-President – QUT Accountancy Students' Association (Nov 2024–Now)**
+[QUT Accountancy Students' Association]{.organisation}\
+[Nov 2024–Now]{.entry-date}
 
 - Strengthening and expanding partnerships with 24+ corporate sponsors, ensuring long-term engagement and value for both sides
 
@@ -172,24 +178,23 @@ Feb – Jul 2020
 
 - Providing strategic leadership to guide the club’s direction, culture, and long-term growth
 
-**AMEP Tutor – TAFE Brisbane (Feb–May 2023)**
+### AMEP Tutor
+
+[TAFE Brisbane]{.organisation}\
+[Feb–May 2023]{.entry-date}
 
 - Provided in-class education support for humanitarian migrants in ESL language development
 
 - Interpreted role-plays to assist NAATI students in simulated tests
 
-**Cash Register Operator – Lifeline Bookfest (Jan 2023)**
+### Cash Register Operator
 
-- Supported cashier duties & customer service at the Bookfest held in Brisbane\
+[Lifeline Bookfest]{.organisation}\
+[Jan 2023]{.entry-date}
 
-------------------------------------------------------------------------
+- Supported cashier duties & customer service at the Bookfest held in Brisbane
 
-## 📬 References
+## References
 
-Chris Tinta, Director, LINK ACCOUNTING\
-[chris\@link.com.au](mailto:chris@link.com.au)
+*Available on demand*
 
-David Marley, Leading Teacher, TAFE Qld\
-[david.marley\@tafeqld.edu.au](mailto:david.marley@tafeqld.edu.au)
-
-------------------------------------------------------------------------

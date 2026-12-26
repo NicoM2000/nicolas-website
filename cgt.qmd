@@ -2,16 +2,15 @@
 title: "CGT Calculator"
 format: 
   html:
-    theme: darkly
     toc: true
     html-math-method: mathjax
 ---
 
-Here is the [Capital Gains Tax Calculator](https://nicom2000.shinyapps.io/cgt_calculator/) I made.
+[Open the Australian CGT calculator](https://nicom2000.shinyapps.io/cgt_calculator/)
 
-Click the link above to launch the live app hosted on **shinyapps.io**.
+Choose the income year of the sale and enter each disposal for one taxpayer. The calculator covers 2024–25 to 2026–27. For resident individuals it estimates the extra income tax by comparing tax before and after the net gain, excluding offsets and Medicare.
 
-------------------------------------------------------------------------
+[Changes from 1 July 2027](#the-2026-reform) fall outside these estimates. See the [ATO resident rates](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents).
 
 ## What is Capital Gains Tax (CGT)?
 
@@ -19,26 +18,24 @@ CGT is levied on profit derived from the disposal of a CGT asset acquired ***on 
 
 According to s108-5(2), CGT assets encompass: land and buildings (including rental properties), shares in a company, units in a unit trust, rights and options, leases, goodwill, debts owed to a taxpayer, foreign currency, and cryptocurrencies (such as Bitcoin).
 
-The net capital gain derived from the disposal of a CGT asset is considered as statutory income and is included in the taxpayer's income tax return under Item 18 (s105-5).
+The net capital gain for the income year forms part of assessable income (section 102-5).
 
 However, if an overall net capital loss arises, the amount is not deductible in the income year it occurred. Instead, it is ***carried forward indefinitely (quarantined) and applied to future capital gains***.
 
-A disposal (sale) of an asset that triggers CGT is called a *CGT event*. Division 104-5 identifies 56 CGT events or ways to dispose of such assets. However, two events occur in 95% of cases:
+Selling an asset is one example of a CGT event. Two common events are listed below.
 
 - **A1**: *Disposal of a CGT Asset*\
-  These include the change of legal ownership (sale, transfer, exchange, gift) or destruction of such assets, where timing is usually determined by the date when the contract is signed or the date of settlement in the absence of a contract.
+  These include the change of legal ownership (sale, transfer, exchange, gift) of such assets, where timing is usually determined by the date when the contract is signed or the date of settlement in the absence of a contract.
 
 - **C1**: *Loss or Destruction of a CGT Asset*\
   Here, the timing will depend on whether the taxpayer receives compensation in respect to this event.
 
   a)  If the CGT asset is insured, a CGT event occurs when the taxpayer first receives compensation/insurance payment.
-  b)  If the CGT asset is not insured, C1 occurs when the destruction or loss happens or is first discovered. *Note: capital losses are calculated as cost base minus capital proceeds, where cost base is at historical cost (not the market value at the time of destruction).*
+  b)  If the CGT asset is not insured, C1 occurs when the destruction or loss happens or is first discovered. *Note: a capital loss generally arises to the extent that the reduced cost base exceeds capital proceeds.*
 
-------------------------------------------------------------------------
+## CGT Concessions and Roll-over
 
-# CGT Concessions and Roll-over
-
-Section 118 lists Exempt CGT Assets. Common ones include:
+Division 118 lists Exempt CGT Assets. Common ones include:
 
 - s118-5(a): a car, motorcycle or similar vehicle designed to carry less than one tonne or fewer than nine passengers.
 
@@ -71,9 +68,7 @@ To avoid double taxation, the anti-overlap provision allows events that are subj
 
 - *Small Business (\<\$10M) Restructure Rollover*
 
-------------------------------------------------------------------------
-
-# Calculation of Net Capital Gains
+## Calculation of Net Capital Gains
 
 In essence, the process goes as follows:
 
@@ -111,22 +106,17 @@ Where Gross Capital Gain = **Capital Proceeds** minus **Cost Base (or Reduced Co
   - For an income-producing property acquired on or after 7:30 pm 13 May 1997, its cost base must be reduced by the accumulated Div 43 claims made since acquisition. If before, no need to reduce. Deduction = 2.5% pa of the original construction cost of the building (=capital work 40-year allowance).
   - In other words, applies only if: Income-producing CGT building AND acquired on/after 13 May 1997 AND previous Div 43 claimed in taxpayer’s tax return.
 
-------------------------------------------------------------------------
+## The Discount Method
 
-# The Discount Method
+### The 2026 Reform
 
-If a CGT asset is held for **12 months or more**, the Australian Taxation Office (ATO) allows individuals and trusts to discount to 50% the capital gain (proceeds minus cost base) ***after*** offsetting any carried forward capital losses.
-
-\
-Super funds are allowed for a 33.33% discount, but companies are ***not eligible***.
-
-## The 2026 Reform
-
+::: {.reference-note}
 The *Treasury Laws Amendment (Tax Reform No. 1) Act 2026* received Royal Assent on 26 June 2026. Its main CGT changes apply from **1 July 2027**. Until then, the existing discount rules continue to apply.
+:::
 
-## Existing CGT discount rules
+### Existing CGT discount rules
 
-- Under the rules applying before 1 July 2027, if a CGT asset is held for **12 months or more**, the Australian Taxation Office (ATO) allows elligible individuals and trusts to discount to 50% the capital gain (proceeds minus cost base) ***after*** offsetting any carried forward capital losses.
+- Under the rules applying before 1 July 2027, if a CGT asset is held for **12 months or more**, the Australian Taxation Office (ATO) allows eligible individuals and trusts to discount to 50% the capital gain (proceeds minus cost base) ***after*** applying capital losses. Exclude the day of acquisition and the day of the CGT event when counting the 12 months.
 
 - A complying superannuation fund may generally apply a **33⅓%** discount.
 
@@ -134,48 +124,31 @@ The *Treasury Laws Amendment (Tax Reform No. 1) Act 2026* received Royal Assent 
 
 - Other conditions, including residency and asset type, can affect eligibility.
 
-## Changes from 1 July 2027
+### Changes from 1 July 2027
 
 - From 1 July 2027, the general 50% discount is replaced by **cost-base indexation** for relevant gains of individuals, trusts and partnerships.
 
 - A **30% minimum tax** may also apply to relevant capital gains of Australian-resident individuals, including gains flowing through certain trusts and partnerships. Indexation adjusts eligible cost-base elements for inflation; the third element, which includes certain ownership costs, is excluded.
 
-### Exception for qualifying new dwellings and affordable housing
+#### Exception for qualifying new dwellings and affordable housing
 
+::: {.reference-note}
 - For a CGT event on or after 1 July 2027 relating to a **qualifying new residential dwelling**, the 50% discount remains available. The existing discount for qualifying affordable housing, which can be up to 60%, is also preserved. Investors in qualifying new builds may choose either the 50% discount or the new indexation and minimum-tax treatment, subject to the statutory eligibility rules.
 
 - The discount is therefore not removed from all existing property gains: gains accrued before 1 July 2027 retain their pre-reform treatment under transitional rules. Assets held across that date may be subject to special cost-base and apportionment rules.
+:::
 
-**Official sources:** [Treasury Laws Amendment (Tax Reform No. 1) Act 2026](https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/original/epub/OEBPS/document_1/document_1.html) · [Treasury summary of the 2026–27 Budget tax changes](https://treasury.gov.au/policy-topics/taxation/budget2026-27)
+::: {.reference-note}
+**Official sources** [Treasury Laws Amendment (Tax Reform No. 1) Act 2026](https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/original/epub/OEBPS/document_1/document_1.html) · [Treasury summary of the 2026–27 Budget tax changes](https://treasury.gov.au/policy-topics/taxation/budget2026-27)
+:::
 
-------------------------------------------------------------------------
+## The Indexation Method
 
-# The Indexation Method
-
-This method is available to ***all taxpayers*** if:\
-1) The asset was held \> 12 months; AND\
-2) Acquisition or costs were incurred between 20 September 1985 and 21 September 1999\
-\
-If eligible, a capital gain or loss can be calculated as Capital Proceeds minus **Reduced Cost Base**. ***Each*** cost base (***excluding Element 3, Ownership Costs***) can be inflated by its applicable indexation factor:
-
-|  |
-|----|
-|  |
-| $$Indexation\;Factor\;(3\;decimals)= \frac{CPI_{quarter\ of\ disposal}^{*}}{CPI_{quarter\ of\ acquisition}}$$ |
-|  |
-
-$$Reduced\ Cost\ Base
-= Elements\;1 + 2 + 4 + 5 - Accumulated\ Div\ 43\ Allowance\ Claimed^{**}$$ \|
-
-*\*If disposal is after 21 September 1999, the numerator is frozen at 68.7.*
-
-*\*\*Applies regardless of whether the property was acquired before or after 7:30 pm on 13 May 1997.*
+For eligible assets acquired before 11:45 am AEST on 21 September 1999 and held for at least 12 months, compare the indexed gain with any available discount method. For each eligible cost, divide the September 1999 CPI (68.7 in the historical series) by the CPI for the quarter the cost was incurred. Round the factor to three decimals, with a minimum of one. Ownership costs are not indexed. Indexation cannot create a capital loss.
 
 Please visit the ATO’s [website](https://www.ato.gov.au/tax-rates-and-codes/consumer-price-index) to consult the applicable CPI rate.
 
-------------------------------------------------------------------------
-
-# CGT Consequences of Death
+## CGT Consequences of Death
 
 Under section 128-15, CGT assets bequeathed in the decease's will have CGT consequences for its beneficiaries.
 
@@ -193,6 +166,6 @@ Under section 128-15, CGT assets bequeathed in the decease's will have CGT conse
 
   - If an inherited post-CGT asset is disposed of within 12 months from the date the deceased originally acquired the asset, then the beneficiary does not benefit from indexation and/or discount
 
-------------------------------------------------------------------------
-
+::: {.reference-note}
 Further details and official requirements are published on the ATO’s [website](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax).
+:::

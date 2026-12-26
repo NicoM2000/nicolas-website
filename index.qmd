@@ -1,34 +1,50 @@
 ---
-title: Welcome to my site
+title: About me
+subtitle: "*Accounting Honours Student | QUT University Medallist | Qualified Bookkeeper*"
+toc: false
 format: html
 ---
 
-# Hi, I’m Nicolas Moinard 👋
+## Professional Summary
 
-Welcome to my website! I’m an Accounting student with a passion to contribute to the industry, learning and reflecting upon the impact of legislation on business, utilising my Excel magic to clean spreadsheets, and adding value to businesses through numbers.
+I'm an Accounting Honours student at Queensland University of Technology, with a particular interest in taxation, financial reporting and data analytics.
 
-------------------------------------------------------------------------
+I enjoy exploring how legislation shapes business decisions, making sense of complex financial data and finding more efficient ways to solve everyday accounting challenges — whether through an Excel formula or a few lines of R code.
 
-## Quick Profile
+This website brings together my academic and professional journey, along with a collection of tools I've developed to explore and apply accounting concepts.
 
--   🎓 Bachelor of Business (Honours) (Accountancy) \@ QUT (mid-2027)
 
--   🤝 Vice-President – QUT Accountancy Students' Association
+## At a Glance
 
--   🎖️ CA ANZ Prize 2025 \| 4x Dean's List \| Graduate of the Year Award
+-   Bachelor of Business (Honours) (Accountancy) – QUT (mid-2027)
 
--   📊 Advanced Excel \| Xero Level 3 Certified \| R (programming)
+-   Vice-President – QUT Accountancy Students' Association
 
--   🍷 Trained in Luxury Hospitality Management in Switzerland
+-   QUT University Medal \| CA ANZ Prize 2025 \| Dean's List \| Graduate of the Year Award
 
--   🌏 Trilingual: French, English and Vietnamese
+-   Advanced Excel \| Xero Level 3 Certified \| R (programming)
 
-------------------------------------------------------------------------
+-   Trained in Luxury Hospitality Management in Switzerland
 
-**What you’ll find here**:
+-   Trilingual: French, English and Vietnamese
 
-📄 My resume and experience
+## Featured Projects
 
-📊 Projects and Certifications
+::: {.featured-projects}
+::: {.project-entry}
+### Capital Gains Tax Calculator
 
-📬 How to contact me
+Estimate the Australian tax impact of selling an asset and see how exemptions, indexation, discounts and capital losses affect the result.
+
+[Explore the calculator →](cgt.qmd)
+:::
+
+::: {.project-entry}
+### Benford’s Law Anomaly Detector
+
+Compare the leading digits of transaction amounts in a CSV file with Benford’s law to spot patterns worth investigating.
+
+[Explore the detector →](benford.qmd)
+:::
+:::
+

@@ -1,64 +1,115 @@
 ---
 title: Certifications
 format: html
+toc: false
 ---
 
-# [Accounting]{.underline}
+## Accounting & Assurance
 
-## Grant Thornton AU Job Simulation in Audit on Forage
+<details class="credential">
+<summary><span class="credential-title">Xero Level 3 Specialist Certification</span><span class="credential-issuer">Xero</span><time datetime="2026-10">October 2026</time></summary>
 
-- Trial Balance Variance Review;
+- Set up a business in Xero, tracked inventory and generated reports.
+- Used Find and Recode to correct postings and entered manual journals.
+- Managed fixed assets and tracked project costs in Xero Projects.
 
-- Payroll Tax & Superannuation Review;
+**Prior training** · Xero Payroll certification (October 2023 – December 2025). Covered payroll processing and troubleshooting.
 
-- Variance Commentary;
+[Verify Level 3 credential ↗](https://learning.central.xero.com/student/award/knJqDpAkh3sYEiraPtSsxs7J){.credential-link target="_blank" rel="noopener" aria-label="Verify Xero Level 3 Specialist Certification (opens in a new tab)"}
 
-- Audit Completion and Reporting.
+</details>
 
-## Xero Advisor and Payroll Certified
+<details class="credential">
+<summary><span class="credential-title">Audit Job Simulation</span><span class="credential-issuer">Grant Thornton Australia · Forage</span><time datetime="2024-06">June 2024</time></summary>
 
-- Setting up a new or existing business;
+- Reviewed trial balance variances and prepared commentary on significant movements.
+- Checked payroll tax and superannuation expenses.
+- Worked through audit completion and reporting procedures.
 
-- Track inventory;
+[View certificate (PDF) ↗](https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Grant%20Thornton%20Australia/DuL6LxWTMMBf4xemd_Grant%20Thornton%20Australia_XcLxXEWxXi4B9sjaf_1718075577480_completion_certificate.pdf){.credential-link target="_blank" rel="noopener" aria-label="Verify Audit Job Simulation (opens in a new tab)"}
 
-- Generate reports;
+</details>
 
-- Find and recode postings;
+<details class="credential">
+<summary><span class="credential-title">Forensic Accounting and Fraud Examination</span><span class="credential-issuer">West Virginia University · Coursera</span><time datetime="2024-06">June 2024</time></summary>
 
-- Manual journals;
+- How pressure, opportunity and rationalisation can contribute to fraud.
+- How asset misappropriation differs from fraudulent financial reporting.
+- How to identify unusual transactions and assess the controls designed to prevent fraud.
 
-- Manage fixed assets;
+[Related project · Benford’s Law Anomaly Detector](benford.qmd)
 
-- Manage and troubleshoot Payroll activities;
+[Verify credential ↗](https://www.coursera.org/account/accomplishments/verify/UFM66DW58F7C){.credential-link target="_blank" rel="noopener" aria-label="Verify Forensic Accounting and Fraud Examination (opens in a new tab)"}
 
-- Xero Projects.
+</details>
 
-# [Data Analytics]{.underline}
+## Finance & Investment
 
-## KPMG AU Data Analytics Job Simulation on Forage
+<details class="credential">
+<summary><span class="credential-title">Investment Foundations® Certificate</span><span class="credential-issuer">CFA Institute</span><time datetime="2026-01">January 2026</time></summary>
 
-- Completed a simulation focused on advising a client on customer targeting;
+- How investment firms, financial markets and intermediaries serve clients.
+- How equities, bonds and derivatives differ in risk and potential return.
+- How to evaluate portfolio performance against client objectives and assess ethical responsibilities.
 
-- Assessed data quality and completeness in preparation for analysis;
+[Verify credential ↗](https://credentials.cfainstitute.org/c12a63b9-9f4e-4306-bf47-f889b7b3de26){.credential-link target="_blank" rel="noopener" aria-label="Verify Investment Foundations® Certificate (opens in a new tab)"}
 
-- Analysed data to target high-value customer demographics and attributes;
+</details>
 
-- Developed dashboards to communicate findings with visuals.
+<details class="credential">
+<summary><span class="credential-title">Bloomberg Environmental, Social and Governance (ESG)</span><span class="credential-issuer">Bloomberg</span><time datetime="2025-06">June 2025</time></summary>
 
-## Google Data Analytics Professional Certificate
+- How to identify ESG issues that could affect a company’s financial performance.
+- How to compare sustainability disclosures and interpret ESG data.
+- How investors incorporate ESG risks into investment decisions.
 
-- Data Analytics Project Management;
+[Verify credential ↗](https://portal.bloombergforeducation.com/certificates/5dYT7zgtgLKCLELktvWQJFRr){.credential-link target="_blank" rel="noopener" aria-label="Verify Bloomberg Environmental, Social and Governance (ESG) (opens in a new tab)"}
 
-- Data Quality Assessment;
+</details>
 
-- Data Cleaning;
+<details class="credential">
+<summary><span class="credential-title">Bloomberg Market Concepts</span><span class="credential-issuer">Bloomberg</span><time datetime="2025-04">April 2025</time></summary>
 
-- Data Visualisation;
+- How economic indicators influence currency markets.
+- How changes in interest rates affect bond prices and yield curves.
+- How to use Bloomberg Terminal functions to explore equity markets and valuation.
 
-- Tableau;
+[Verify credential ↗](https://portal.bloombergforeducation.com/certificates/GXSsATniGL8SRFKjiq3tDhBm){.credential-link target="_blank" rel="noopener" aria-label="Verify Bloomberg Market Concepts (opens in a new tab)"}
 
-- SQL (Google BigQuery);
+</details>
 
-- R programming;
+<details class="credential">
+<summary><span class="credential-title">Bloomberg Finance Fundamentals</span><span class="credential-issuer">Bloomberg</span><time datetime="2025-03">March 2025</time></summary>
 
-- Descriptive Statistics.
+- How financial markets connect savers, investors and businesses.
+- How to compare assets by risk, return and investment horizon.
+- How diversification can help manage portfolio risk.
+
+[Verify credential ↗](https://portal.bloombergforeducation.com/certificates/eFGAw3J8isjB2HRso22GUJsJ){.credential-link target="_blank" rel="noopener" aria-label="Verify Bloomberg Finance Fundamentals (opens in a new tab)"}
+
+</details>
+
+## Data Analytics
+
+<details class="credential">
+<summary><span class="credential-title">Google Data Analytics Professional Certificate</span><span class="credential-issuer">Google · Coursera</span><time datetime="2023-12">December 2023</time></summary>
+
+- Planned an analysis around a business question and assessed data quality.
+- Cleaned and queried data using spreadsheets and SQL in Google BigQuery.
+- Used R and descriptive statistics to explore patterns in the data.
+- Created Tableau visualisations and presented findings in a capstone case study.
+
+[Verify credential ↗](https://coursera.org/verify/professional-cert/EY5CMYA8RPPQ){.credential-link target="_blank" rel="noopener" aria-label="Verify Google Data Analytics Professional Certificate (opens in a new tab)"} · [Specialisation link ↗](https://www.coursera.org/account/accomplishments/specialization/EY5CMYA8RPPQ){target="_blank" rel="noopener"}
+
+</details>
+
+<details class="credential">
+<summary><span class="credential-title">Data Analytics Consulting Virtual Internship</span><span class="credential-issuer">KPMG Australia · Forage</span><time datetime="2023-09">September 2023</time></summary>
+
+- Assessed a client dataset for completeness, accuracy and consistency.
+- Analysed customer data to identify high-value segments for a marketing campaign.
+- Built dashboards to communicate findings and targeting recommendations.
+
+[View certificate (PDF) ↗](https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/KPMG%20AU/m7W4GMqeT3bh9Nb2c_KPMG%20AU_XcLxXEWxXi4B9sjaf_1695873322439_completion_certificate.pdf){.credential-link target="_blank" rel="noopener" aria-label="Verify Data Analytics Consulting Virtual Internship (opens in a new tab)"}
+
+</details>

@@ -42,10 +42,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3b3a1b88915a572f254f0096915d5cc9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d73bc97cbd4d4348f30cecf908ff0e23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-75fa86bd59bdfcf1c596e84296a482c1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,9 +78,170 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -96,36 +259,47 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./resume.html"> 
-<span class="menu-text">Resume</span></a>
+<span class="menu-text">Résumé</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Certifications</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./cgt.html"> 
-<span class="menu-text">CGT Calculator</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tools" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tools</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tools">    
+        <li>
+    <a class="dropdown-item" href="./cgt.html">
+ <span class="dropdown-text">CGT Calculator</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./fbt.html" aria-current="page"> 
-<span class="menu-text">FBT Calculator</span></a>
+        <li>
+    <a class="dropdown-item" href="./fbt.html">
+ <span class="dropdown-text">Fringe Benefits Tax</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./benford.html"> 
-<span class="menu-text">Benford’s Law Anomaly Detector</span></a>
+        <li>
+    <a class="dropdown-item" href="./benford.html">
+ <span class="dropdown-text">Benford’s Law Anomaly Detector</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./contact.html"> 
 <span class="menu-text">Contact</span></a>
   </li>  
 </ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/nicolas-m-02409916b/"> <i class="bi bi-linkedin" role="img" aria-label="Nicolas Moinard on LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -140,12 +314,13 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#what-is-fringe-benefit-tax-fbt" id="toc-what-is-fringe-benefit-tax-fbt" class="nav-link active" data-scroll-target="#what-is-fringe-benefit-tax-fbt">What is Fringe Benefit Tax (FBT)?</a></li>
-  <li><a href="#fbt-administration" id="toc-fbt-administration" class="nav-link" data-scroll-target="#fbt-administration"><strong>FBT Administration</strong></a></li>
+  <li><a href="#fbt-administration" id="toc-fbt-administration" class="nav-link" data-scroll-target="#fbt-administration">FBT Administration</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -169,7 +344,6 @@ ul.task-list li input[type="checkbox"] {
 <p><em>Currently under development…</em></p>
 <p>Here is the Fringe Benefit Calculator I made. At this stage, only fringes followed by an asterisk ‘*’ are covered by this calculator.</p>
 <p>Click the link above to launch the live app hosted on <strong>shinyapps.io</strong>.</p>
-<hr>
 <section id="what-is-fringe-benefit-tax-fbt" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-fringe-benefit-tax-fbt">What is Fringe Benefit Tax (FBT)?</h2>
 <ul>
@@ -200,10 +374,9 @@ ul.task-list li input[type="checkbox"] {
 <li>Residual fringe (i.e.&nbsp;benefits that do not fall under any of the other eleven categories)</li>
 </ol></li>
 </ul>
-<hr>
 </section>
 <section id="fbt-administration" class="level2">
-<h2 class="anchored" data-anchor-id="fbt-administration"><strong>FBT Administration</strong></h2>
+<h2 class="anchored" data-anchor-id="fbt-administration">FBT Administration</h2>
 <ul>
 <li>The FBT regime runs from 1 April to 31 March</li>
 <li>FBT is a self-assessed return prepared by the employer, and is a separate form from BAS and IAS</li>
@@ -212,12 +385,17 @@ ul.task-list li input[type="checkbox"] {
 <li>If more than the threshold, the ATO requires FBT to be paid in quarterly instalments plus an annual payment of any outstanding amount, in which case Label F1 of the taxpayer’s BAS will be shown.</li>
 <li>F1 is the annual FBT estimate provided by the ATO based on the taxpayer’s prior FBT assessment, and it is pre-printed on the Activity Statement. Taxpayers can vary (adjust) their quarterly instalments based on their updated estimate for the FBT year ending 31 March. The ATO provides several reasons for making these variations.</li>
 <li>FBT rate typically corresponds to the highest marginal tax rate plus Medicare levy. A <strong>47%</strong> rate currently applies across the 31 March 2022 to 31 March 2026 FBT years.</li>
-<li>Section 136(1) of the <em>Act</em> broadly defines a benefit to include “any right, privilege, service or facility”, which encompasses anything of value provided as part of or in lieu of a salary package (except for salary and wages), which is designed to reduce the income tax liability of the employee.</li>
+</ul>
+<div class="reference-note">
+<p>Section 136(1) of the <em>Act</em> broadly defines a benefit to include “any right, privilege, service or facility”, which encompasses anything of value provided as part of or in lieu of a salary package (except for salary and wages), which is designed to reduce the income tax liability of the employee.</p>
+</div>
+<ul>
 <li>The taxable value of a fringe benefit must be grossed up before calculating the fringe benefit tax. Grossing up helps to equate non-cash benefits with salary levels, enabling the ATO to tax these benefits as if they were income. This process allows for a fair comparison between different types of compensation.</li>
 <li>The gross-up factor depends on whether the employer can claim GST credit related to the cost of providing the benefit. Type 1 fringes are GST credit claimable, whereas Type 2 fringes are those that are not Type 1 benefits (i.e., either the benefit is GST-free or the employer is not eligible to claim an input tax).</li>
 </ul>
-<hr>
+<div class="reference-note">
 <p>Further details and official requirements are published on the ATO’s <a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax">website</a>.</p>
+</div>
 
 
 </section>
@@ -225,6 +403,19 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

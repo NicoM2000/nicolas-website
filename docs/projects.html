@@ -42,10 +42,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3b3a1b88915a572f254f0096915d5cc9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d73bc97cbd4d4348f30cecf908ff0e23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-75fa86bd59bdfcf1c596e84296a482c1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,9 +78,170 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -96,36 +259,47 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./resume.html"> 
-<span class="menu-text">Resume</span></a>
+<span class="menu-text">Résumé</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./projects.html" aria-current="page"> 
 <span class="menu-text">Certifications</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./cgt.html"> 
-<span class="menu-text">CGT Calculator</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tools" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tools</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tools">    
+        <li>
+    <a class="dropdown-item" href="./cgt.html">
+ <span class="dropdown-text">CGT Calculator</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./fbt.html"> 
-<span class="menu-text">FBT Calculator</span></a>
+        <li>
+    <a class="dropdown-item" href="./fbt.html">
+ <span class="dropdown-text">Fringe Benefits Tax</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./benford.html"> 
-<span class="menu-text">Benford’s Law Anomaly Detector</span></a>
+        <li>
+    <a class="dropdown-item" href="./benford.html">
+ <span class="dropdown-text">Benford’s Law Anomaly Detector</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./contact.html"> 
 <span class="menu-text">Contact</span></a>
   </li>  
 </ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/nicolas-m-02409916b/"> <i class="bi bi-linkedin" role="img" aria-label="Nicolas Moinard on LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -134,26 +308,10 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#accounting" id="toc-accounting" class="nav-link active" data-scroll-target="#accounting"><u>Accounting</u></a>
-  <ul class="collapse">
-  <li><a href="#grant-thornton-au-job-simulation-in-audit-on-forage" id="toc-grant-thornton-au-job-simulation-in-audit-on-forage" class="nav-link" data-scroll-target="#grant-thornton-au-job-simulation-in-audit-on-forage">Grant Thornton AU Job Simulation in Audit on Forage</a></li>
-  <li><a href="#xero-advisor-and-payroll-certified" id="toc-xero-advisor-and-payroll-certified" class="nav-link" data-scroll-target="#xero-advisor-and-payroll-certified">Xero Advisor and Payroll Certified</a></li>
-  </ul></li>
-  <li><a href="#data-analytics" id="toc-data-analytics" class="nav-link" data-scroll-target="#data-analytics"><u>Data Analytics</u></a>
-  <ul class="collapse">
-  <li><a href="#kpmg-au-data-analytics-job-simulation-on-forage" id="toc-kpmg-au-data-analytics-job-simulation-on-forage" class="nav-link" data-scroll-target="#kpmg-au-data-analytics-job-simulation-on-forage">KPMG AU Data Analytics Job Simulation on Forage</a></li>
-  <li><a href="#google-data-analytics-professional-certificate" id="toc-google-data-analytics-professional-certificate" class="nav-link" data-scroll-target="#google-data-analytics-professional-certificate">Google Data Analytics Professional Certificate</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -174,62 +332,136 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="accounting" class="level1">
-<h1><u>Accounting</u></h1>
-<section id="grant-thornton-au-job-simulation-in-audit-on-forage" class="level2">
-<h2 class="anchored" data-anchor-id="grant-thornton-au-job-simulation-in-audit-on-forage">Grant Thornton AU Job Simulation in Audit on Forage</h2>
+<section id="accounting-assurance" class="level2">
+<h2 class="anchored" data-anchor-id="accounting-assurance">Accounting &amp; Assurance</h2>
+<details class="credential">
+<summary>
+<span class="credential-title">Xero Level 3 Specialist Certification</span><span class="credential-issuer">Xero</span><time datetime="2026-10">October 2026</time>
+</summary>
 <ul>
-<li><p>Trial Balance Variance Review;</p></li>
-<li><p>Payroll Tax &amp; Superannuation Review;</p></li>
-<li><p>Variance Commentary;</p></li>
-<li><p>Audit Completion and Reporting.</p></li>
+<li>Set up a business in Xero, tracked inventory and generated reports.</li>
+<li>Used Find and Recode to correct postings and entered manual journals.</li>
+<li>Managed fixed assets and tracked project costs in Xero Projects.</li>
 </ul>
-</section>
-<section id="xero-advisor-and-payroll-certified" class="level2">
-<h2 class="anchored" data-anchor-id="xero-advisor-and-payroll-certified">Xero Advisor and Payroll Certified</h2>
+<p><strong>Prior training</strong> · Xero Payroll certification (October 2023 – December 2025). Covered payroll processing and troubleshooting.</p>
+<p><a href="https://learning.central.xero.com/student/award/knJqDpAkh3sYEiraPtSsxs7J" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Xero Level 3 Specialist Certification (opens in a new tab)">Verify Level 3 credential ↗</a></p>
+</details>
+<details class="credential">
+<summary>
+<span class="credential-title">Audit Job Simulation</span><span class="credential-issuer">Grant Thornton Australia · Forage</span><time datetime="2024-06">June 2024</time>
+</summary>
 <ul>
-<li><p>Setting up a new or existing business;</p></li>
-<li><p>Track inventory;</p></li>
-<li><p>Generate reports;</p></li>
-<li><p>Find and recode postings;</p></li>
-<li><p>Manual journals;</p></li>
-<li><p>Manage fixed assets;</p></li>
-<li><p>Manage and troubleshoot Payroll activities;</p></li>
-<li><p>Xero Projects.</p></li>
+<li>Reviewed trial balance variances and prepared commentary on significant movements.</li>
+<li>Checked payroll tax and superannuation expenses.</li>
+<li>Worked through audit completion and reporting procedures.</li>
 </ul>
-</section>
-</section>
-<section id="data-analytics" class="level1">
-<h1><u>Data Analytics</u></h1>
-<section id="kpmg-au-data-analytics-job-simulation-on-forage" class="level2">
-<h2 class="anchored" data-anchor-id="kpmg-au-data-analytics-job-simulation-on-forage">KPMG AU Data Analytics Job Simulation on Forage</h2>
+<p><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Grant%20Thornton%20Australia/DuL6LxWTMMBf4xemd_Grant%20Thornton%20Australia_XcLxXEWxXi4B9sjaf_1718075577480_completion_certificate.pdf" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Audit Job Simulation (opens in a new tab)">View certificate (PDF) ↗</a></p>
+</details>
+<details class="credential">
+<summary>
+<span class="credential-title">Forensic Accounting and Fraud Examination</span><span class="credential-issuer">West Virginia University · Coursera</span><time datetime="2024-06">June 2024</time>
+</summary>
 <ul>
-<li><p>Completed a simulation focused on advising a client on customer targeting;</p></li>
-<li><p>Assessed data quality and completeness in preparation for analysis;</p></li>
-<li><p>Analysed data to target high-value customer demographics and attributes;</p></li>
-<li><p>Developed dashboards to communicate findings with visuals.</p></li>
+<li>How pressure, opportunity and rationalisation can contribute to fraud.</li>
+<li>How asset misappropriation differs from fraudulent financial reporting.</li>
+<li>How to identify unusual transactions and assess the controls designed to prevent fraud.</li>
 </ul>
+<p><a href="./benford.html">Related project · Benford’s Law Anomaly Detector</a></p>
+<p><a href="https://www.coursera.org/account/accomplishments/verify/UFM66DW58F7C" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Forensic Accounting and Fraud Examination (opens in a new tab)">Verify credential ↗</a></p>
+</details>
 </section>
-<section id="google-data-analytics-professional-certificate" class="level2">
-<h2 class="anchored" data-anchor-id="google-data-analytics-professional-certificate">Google Data Analytics Professional Certificate</h2>
+<section id="finance-investment" class="level2">
+<h2 class="anchored" data-anchor-id="finance-investment">Finance &amp; Investment</h2>
+<details class="credential">
+<summary>
+<span class="credential-title">Investment Foundations® Certificate</span><span class="credential-issuer">CFA Institute</span><time datetime="2026-01">January 2026</time>
+</summary>
 <ul>
-<li><p>Data Analytics Project Management;</p></li>
-<li><p>Data Quality Assessment;</p></li>
-<li><p>Data Cleaning;</p></li>
-<li><p>Data Visualisation;</p></li>
-<li><p>Tableau;</p></li>
-<li><p>SQL (Google BigQuery);</p></li>
-<li><p>R programming;</p></li>
-<li><p>Descriptive Statistics.</p></li>
+<li>How investment firms, financial markets and intermediaries serve clients.</li>
+<li>How equities, bonds and derivatives differ in risk and potential return.</li>
+<li>How to evaluate portfolio performance against client objectives and assess ethical responsibilities.</li>
 </ul>
+<p><a href="https://credentials.cfainstitute.org/c12a63b9-9f4e-4306-bf47-f889b7b3de26" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Investment Foundations® Certificate (opens in a new tab)">Verify credential ↗</a></p>
+</details>
+<details class="credential">
+<summary>
+<span class="credential-title">Bloomberg Environmental, Social and Governance (ESG)</span><span class="credential-issuer">Bloomberg</span><time datetime="2025-06">June 2025</time>
+</summary>
+<ul>
+<li>How to identify ESG issues that could affect a company’s financial performance.</li>
+<li>How to compare sustainability disclosures and interpret ESG data.</li>
+<li>How investors incorporate ESG risks into investment decisions.</li>
+</ul>
+<p><a href="https://portal.bloombergforeducation.com/certificates/5dYT7zgtgLKCLELktvWQJFRr" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Bloomberg Environmental, Social and Governance (ESG) (opens in a new tab)">Verify credential ↗</a></p>
+</details>
+<details class="credential">
+<summary>
+<span class="credential-title">Bloomberg Market Concepts</span><span class="credential-issuer">Bloomberg</span><time datetime="2025-04">April 2025</time>
+</summary>
+<ul>
+<li>How economic indicators influence currency markets.</li>
+<li>How changes in interest rates affect bond prices and yield curves.</li>
+<li>How to use Bloomberg Terminal functions to explore equity markets and valuation.</li>
+</ul>
+<p><a href="https://portal.bloombergforeducation.com/certificates/GXSsATniGL8SRFKjiq3tDhBm" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Bloomberg Market Concepts (opens in a new tab)">Verify credential ↗</a></p>
+</details>
+<details class="credential">
+<summary>
+<span class="credential-title">Bloomberg Finance Fundamentals</span><span class="credential-issuer">Bloomberg</span><time datetime="2025-03">March 2025</time>
+</summary>
+<ul>
+<li>How financial markets connect savers, investors and businesses.</li>
+<li>How to compare assets by risk, return and investment horizon.</li>
+<li>How diversification can help manage portfolio risk.</li>
+</ul>
+<p><a href="https://portal.bloombergforeducation.com/certificates/eFGAw3J8isjB2HRso22GUJsJ" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Bloomberg Finance Fundamentals (opens in a new tab)">Verify credential ↗</a></p>
+</details>
+</section>
+<section id="data-analytics" class="level2">
+<h2 class="anchored" data-anchor-id="data-analytics">Data Analytics</h2>
+<details class="credential">
+<summary>
+<span class="credential-title">Google Data Analytics Professional Certificate</span><span class="credential-issuer">Google · Coursera</span><time datetime="2023-12">December 2023</time>
+</summary>
+<ul>
+<li>Planned an analysis around a business question and assessed data quality.</li>
+<li>Cleaned and queried data using spreadsheets and SQL in Google BigQuery.</li>
+<li>Used R and descriptive statistics to explore patterns in the data.</li>
+<li>Created Tableau visualisations and presented findings in a capstone case study.</li>
+</ul>
+<p><a href="https://coursera.org/verify/professional-cert/EY5CMYA8RPPQ" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Google Data Analytics Professional Certificate (opens in a new tab)">Verify credential ↗</a> · <a href="https://www.coursera.org/account/accomplishments/specialization/EY5CMYA8RPPQ" target="_blank" rel="noopener">Specialisation link ↗</a></p>
+</details>
+<details class="credential">
+<summary>
+<span class="credential-title">Data Analytics Consulting Virtual Internship</span><span class="credential-issuer">KPMG Australia · Forage</span><time datetime="2023-09">September 2023</time>
+</summary>
+<ul>
+<li>Assessed a client dataset for completeness, accuracy and consistency.</li>
+<li>Analysed customer data to identify high-value segments for a marketing campaign.</li>
+<li>Built dashboards to communicate findings and targeting recommendations.</li>
+</ul>
+<p><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/KPMG%20AU/m7W4GMqeT3bh9Nb2c_KPMG%20AU_XcLxXEWxXi4B9sjaf_1695873322439_completion_certificate.pdf" class="credential-link" target="_blank" rel="noopener" aria-label="Verify Data Analytics Consulting Virtual Internship (opens in a new tab)">View certificate (PDF) ↗</a></p>
+</details>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

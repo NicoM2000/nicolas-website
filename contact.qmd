@@ -3,13 +3,12 @@ title: Contact
 format: html
 ---
 
-# 📧📱 Get in touch!
 
 Use the form below to send me a message — I'll get back to you as soon as I can.
 
-👉 [https://formsubmit.co/el/sosili](https://formsubmit.co/el/sosili)
+[https://formsubmit.co/el/sosili](https://formsubmit.co/el/sosili)
 
----
+
 
 <a href="https://www.linkedin.com/in/nicolas-m-02409916b/" target="_blank" style="text-decoration: none; color: inherit;">
   <span style="display: flex; align-items: center;">
@@ -18,5 +17,5 @@ Use the form below to send me a message — I'll get back to you as soon as I ca
   </span>
 </a>
 
----
-*Open to Accounting Internships and Graduate opportunities or a good coffee chat about Excel formulas!* 🧮☕
+
+*Open to Accounting Graduate opportunities or a good coffee chat about our industry*

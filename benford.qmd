@@ -1,101 +1,152 @@
 ---
-title: "Benford's Law Anomaly Detector"
-format: 
-  html:
-    theme: darkly
-    toc: true
-    html-math-method: mathjax
+title: "Benford’s Law Anomaly Detector"
+subtitle: "Forensic accounting · Data analytics"
+toc: true
+toc-depth: 2
+toc-expand: true
+resources:
+  - examples/Ledger.csv
 ---
 
-Benford's Law is often seen as the go-to forensic accounting tool in fraud detection.
+I built this Shiny app to explore a question auditors face when reviewing thousands of transactions. **Which amounts deserve a closer look?** The detector compares the digits in a column of amounts with the frequencies predicted by Benford’s law.
 
-📈 I built this interactive Shiny app to let users:
+::: benford-actions
+[Open the detector →](https://nicom2000.shinyapps.io/benford/){.launch-detector target="_blank" rel="noopener"} [Download sample ledger](examples/Ledger.csv){download="Ledger.csv"} [CSV · 10,000 transactions]{.sample-meta}
+:::
 
-- Upload their own .csv files (max. 500MB) \[*note: please be patient, upload time is slow...\]*
-- Select a numeric column to analyse
-- Automatically extract the first digits
-- Compare the digit distribution to Benford’s expected probabilities
-- Flag anomalies using a $\chi^2$ (Chi-squared) test (checks whether the difference between predicted results and actual values is statistically significant)
+## What is Benford’s law?
 
-Here is the [Benford's Law Anomaly Detector](https://nicom2000.shinyapps.io/benford/) I made.
+If you picked a transaction at random, would its amount be just as likely to start with 9 as with 1? In many real-world datasets, **1 appears about 30.1% of the time** and **9 only about 4.6%**.
 
-Click the link above to launch the live app hosted on **shinyapps.io**.
+Simon Newcomb first noted this curious pattern, now known as Benford’s law. Researchers have explored it in financial data, election results, mortality statistics and even molecular weights. Whether it makes sense to apply the law depends on how the numbers arose.
 
-------------------------------------------------------------------------
+::: benford-formula
+### The formula behind the pattern
 
-# 🔍What is Benford’s Law?
+For a first significant digit $d$ from 1 to 9, the probability is
 
-Although Simon Newcomb first noted the mathematical property, today's widely known **Benford’s Law** is a curious statistical principle used in **anomaly detection**. It reveals that in many real-world datasets, small leading digits (i.e. *1*) are counter-intuitively more likely to occur than large digits. This pattern seems to be present in a wide range of cases, ranging from:
+$$P(d) = \log_{10}\left(1 + \frac{1}{d}\right)$$
 
-- 🗳 election results;
+The logarithm is base 10. To find the first significant digit, ignore the sign and any leading zeros. For example, **0.014**, **−1.40** and **140** all begin with **1**.
+:::
 
-- 🏡 street addresses;
+## Explore the distribution
 
-- 📊 financial data;
+I created a synthetic ledger with 10,000 transactions. In a second version, I changed some amounts to fall just below a hypothetical **\$5,000 approval threshold**. Switch between the distributions to see which digit stands out.
 
-- ⚰️ mortality statistics;
+::: benford-figure
+```{=html}
+<div class="digit-choices" role="group" aria-label="First-digit distribution">
+  <button type="button" aria-pressed="true">Expected</button>
+  <button type="button" aria-pressed="false">Original</button>
+  <button type="button" aria-pressed="false">Adjusted</button>
+</div>
+```
 
-- 🧪 to molecular weights.
-
-+---------------------------------------------------------------------------------------------------------------+
-|                                                                                                               |
-+===============================================================================================================+
-| ## 📐 Generalised Benford’s Law: The Formula Behind the Pattern                                               |
-+---------------------------------------------------------------------------------------------------------------+
-| The probability that a number begins with digit *d* (from 1 through 9) is:                                    |
-+---------------------------------------------------------------------------------------------------------------+
-| $$P(d) = \log_{10} \left(1 + \frac{1}{d} \right)$$                                                            |
-+---------------------------------------------------------------------------------------------------------------+
-| Where:                                                                                                        |
-+---------------------------------------------------------------------------------------------------------------+
-| - $P(d)$ is the probability that the first digit is $d$                                                       |
-|                                                                                                               |
-| - The logarithm is base-10                                                                                    |
-|                                                                                                               |
-| - This formula shows why **1** appears about **30.1%** of the time, while **9** only shows up around **4.6%** |
-+---------------------------------------------------------------------------------------------------------------+
-
-# 📊 Benford’s Law Expected Distribution
-
-The plot below shows the probability distribution predicted by Benford’s Law for the first digit (1–9). As you can see, the digit 1 appears \~30% of the time, while 9 appears less than 5%.
-
-```{r, echo=FALSE, message=FALSE, warning=FALSE}
-
-library(ggplot2)
-library(scales)
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
 library(plotly)
 
-benford <- data.frame(
-  digit = 1:9,
-  probability = log10(1 + 1 / (1:9))
-)
+ledger <- read.csv("examples/Ledger.csv")
+digits <- 1:9
+expected <- log10(1 + 1 / digits)
+shares <- function(amounts) {
+  first <- as.integer(substr(sprintf("%.2f", abs(amounts)), 1, 1))
+  tabulate(first, nbins = 9) / length(amounts)
+}
+original <- shares(ledger$Original_AUD)
+adjusted <- shares(ledger$Adjusted_AUD)
 
-benford$label <- paste0(sprintf("%.2f", benford$probability * 100), "%")
+chart <- plot_ly(height = 330) |>
+  add_bars(x = expected, y = digits, orientation = "h",
+           cliponaxis = FALSE, hovertemplate = "Digit %{y} · %{x:.2%}<extra></extra>") |>
+  add_markers(x = expected, y = digits, inherit = FALSE,
+              marker = list(symbol = "line-ns", size = 20, line = list(width = 2)),
+              hovertemplate = "Expected · %{x:.2%}<extra></extra>") |>
+  add_text(x = rep(.337, 9), y = digits, inherit = FALSE,
+           text = sprintf("%.2f%%", 100 * expected), textposition = "middle right",
+           hoverinfo = "skip", cliponaxis = FALSE) |>
+  layout(showlegend = FALSE, dragmode = FALSE, bargap = 0.46,
+         paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
+         margin = list(l = 29, r = 56, b = 34, t = 8),
+         xaxis = list(range = c(0, .34), tickformat = ".0%", dtick = .1,
+                      fixedrange = TRUE, zeroline = FALSE, title = ""),
+         yaxis = list(range = c(9.5, .5), dtick = 1, fixedrange = TRUE,
+                      showgrid = FALSE, title = "")) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
 
-# Build the static ggplot
-p <- ggplot(benford, aes(x = factor(digit), y = probability, fill = factor(digit))) +
-  geom_col(show.legend = FALSE) +
-  geom_text(aes(label = label), vjust = -0.3, color = "#FFFF33", size = 5, fontface = "bold") +
-  scale_y_continuous(labels = percent_format(accuracy = 1), expand = expansion(mult = c(0, 0.1))) +
-  scale_fill_manual(values = c("#08306B", "#08519C", "#2171B5", "#4292C6", "#6BAED6", "#9ECAE1", "#BFD3E6", "#AFC6DC", "#9EBBD2")) +
-  labs(
-    title = "Benford's Law Probability Distribution",
-    x = "Leading Digit",
-    y = "Probability"
-  ) +
-  theme_minimal(base_size = 14) +
-  theme(
-    plot.background = element_rect(fill = "#222222", color = NA),
-    panel.background = element_rect(fill = "#222222", color = NA),
-    panel.grid.major = element_line(color = "#444444"),
-    panel.grid.minor = element_line(color = "#333333"),
-    axis.text = element_text(color = "#DDDDDD"),
-    axis.title = element_text(color = "#FFFFFF"),
-    plot.title = element_text(color = "#FFFFFF", face = "bold")
-  )
-
-# Convert to interactive plot
-result <- ggplotly(p) %>% layout(showlegend = FALSE)
-result
-
+htmlwidgets::onRender(chart, "
+function(el, x, series) {
+  const figure = el.closest('.benford-figure');
+  const buttons = figure.querySelectorAll('.digit-choices button');
+  const notes = figure.querySelectorAll('.digit-note');
+  let selected = 0;
+  function draw() {
+    const style = getComputedStyle(document.body);
+    const color = key => style.getPropertyValue(key).trim();
+    const values = series[selected];
+    const colors = values.map((v,i) => selected === 2 && i === 3 ?
+      color('--digit-focus') : color('--ink-link'));
+    Plotly.restyle(el, {x:[values],
+      'marker.color':[colors]}, [0]);
+    Plotly.restyle(el, {text:[values.map(v => (100*v).toFixed(2)+'%')], 'textfont.color':color('--ink')}, [2]);
+    Plotly.restyle(el, {visible:selected !== 0, 'marker.line.color':color('--ink')}, [1]);
+    Plotly.relayout(el, {'font.color':color('--ink'), 'xaxis.gridcolor':color('--rule')});
+    buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i === selected)));
+    notes.forEach((note,i) => note.hidden = i !== selected);
+  }
+  buttons.forEach((b,i) => b.addEventListener('click', () => { selected=i; draw(); }));
+  new MutationObserver(draw).observe(document.body, {attributes:true, attributeFilter:['class']});
+  draw();
+}", data = list(expected, original, adjusted))
 ```
+
+```{=html}
+<div aria-live="polite" class="digit-reading">
+  <p class="digit-note">Each bar shows the probability of a leading digit under Benford’s law. About 1 in 10 amounts would start with 4.</p>
+  <p class="digit-note" hidden>In the original ledger, <strong>997 amounts (9.97%)</strong> start with 4. The vertical markers show the expected shares. For 4, the expectation is 9.69%.</p>
+  <p class="digit-note" hidden>In the adjusted ledger, <strong>1,778 amounts (17.78%)</strong> start with 4. That’s 8.09 percentage points above the expected marker at 9.69%.</p>
+</div>
+```
+:::
+
+## Try the sample ledger
+
+1.  [Download the CSV](examples/Ledger.csv){download="Ledger.csv"} and [open the Shiny app](https://nicom2000.shinyapps.io/benford/){target="_blank" rel="noopener"}.
+2.  Choose the file and select `Original_AUD` as the amount column. Review the first-digit results.
+3.  Switch to `Adjusted_AUD` and compare the frequency of 4 with the expected distribution.
+
+| Ledger column  | Starts with 4 | $\chi^2$ (8 df) | *p*-value |
+|:---------------|--------------:|----------------:|----------:|
+| `Original_AUD` |         9.97% |            4.75 |    0.7844 |
+| `Adjusted_AUD` |        17.78% |          752.39 | \< 0.0001 |
+
+The chi-squared test compares **all nine digits**. At the 5% significance level, only the adjusted ledger shows a statistically significant deviation.
+
+### What would I investigate next?
+
+In a first-two-digit analysis, I’d look at amounts starting with **49**. There are **945** in the adjusted ledger. That includes amounts such as \$49 and \$490, so I’d narrow the review to transactions from \$4,900 up to but excluding \$5,000 and check the invoices and approval records.
+
+::: reference-note
+**Just below the threshold** · The original ledger has **23** transactions in that range. The adjusted ledger has **877**. That difference of **854** matches the number of amounts I deliberately changed.
+:::
+
+## Interpreting the results
+
+::: reference-note
+**An unusual pattern is a reason to investigate.** It cannot establish fraud on its own. Fixed prices, reporting thresholds and the way a sample was selected can all explain deviations.
+:::
+
+Use naturally occurring amounts that span several orders of magnitude. Assigned values such as invoice numbers, postcodes and street addresses are poor candidates.
+
+<details>
+
+<summary>How do the statistical measures differ?</summary>
+
+- **Chi-squared** tests whether the overall distribution differs significantly from the expected pattern. With large samples, even small differences can be significant.
+- **Mean absolute deviation (MAD)** summarises the size of the differences, regardless of their direction.
+- **Standardised residuals** show which digits appear more or less often than expected relative to their sampling variability. Reviewing many digits increases the chance of finding an apparent outlier.
+
+</details>

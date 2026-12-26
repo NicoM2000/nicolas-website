@@ -42,10 +42,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3b3a1b88915a572f254f0096915d5cc9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d73bc97cbd4d4348f30cecf908ff0e23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-75fa86bd59bdfcf1c596e84296a482c1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,8 +75,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
-
 <script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
 
 <script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
@@ -123,9 +123,170 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -143,36 +304,47 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./resume.html"> 
-<span class="menu-text">Resume</span></a>
+<span class="menu-text">Résumé</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Certifications</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./cgt.html"> 
-<span class="menu-text">CGT Calculator</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tools" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tools</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tools">    
+        <li>
+    <a class="dropdown-item" href="./cgt.html">
+ <span class="dropdown-text">CGT Calculator</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./fbt.html"> 
-<span class="menu-text">FBT Calculator</span></a>
+        <li>
+    <a class="dropdown-item" href="./fbt.html">
+ <span class="dropdown-text">Fringe Benefits Tax</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./benford.html" aria-current="page"> 
-<span class="menu-text">Benford’s Law Anomaly Detector</span></a>
+        <li>
+    <a class="dropdown-item" href="./benford.html">
+ <span class="dropdown-text">Benford’s Law Anomaly Detector</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./contact.html"> 
 <span class="menu-text">Contact</span></a>
   </li>  
 </ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/nicolas-m-02409916b/"> <i class="bi bi-linkedin" role="img" aria-label="Nicolas Moinard on LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -182,21 +354,25 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#what-is-benfords-law" id="toc-what-is-benfords-law" class="nav-link active" data-scroll-target="#what-is-benfords-law">🔍What is Benford’s Law?</a></li>
-  <li><a href="#benfords-law-expected-distribution" id="toc-benfords-law-expected-distribution" class="nav-link" data-scroll-target="#benfords-law-expected-distribution">📊 Benford’s Law Expected Distribution</a></li>
+  <ul class="collapse">
+  <li><a href="#what-is-benfords-law" id="toc-what-is-benfords-law" class="nav-link active" data-scroll-target="#what-is-benfords-law">What is Benford’s law?</a></li>
+  <li><a href="#explore-the-distribution" id="toc-explore-the-distribution" class="nav-link" data-scroll-target="#explore-the-distribution">Explore the distribution</a></li>
+  <li><a href="#try-the-sample-ledger" id="toc-try-the-sample-ledger" class="nav-link" data-scroll-target="#try-the-sample-ledger">Try the sample ledger</a></li>
+  <li><a href="#interpreting-the-results" id="toc-interpreting-the-results" class="nav-link" data-scroll-target="#interpreting-the-results">Interpreting the results</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Benford’s Law Anomaly Detector</h1>
+<p class="subtitle lead">Forensic accounting · Data analytics</p>
 </div>
 
 
@@ -213,64 +389,99 @@ window.Quarto = {
 </header>
 
 
-<p>Benford’s Law is often seen as the go-to forensic accounting tool in fraud detection.</p>
-<p>📈 I built this interactive Shiny app to let users:</p>
-<ul>
-<li>Upload their own .csv files (max. 500MB) [<em>note: please be patient, upload time is slow…]</em></li>
-<li>Select a numeric column to analyse</li>
-<li>Automatically extract the first digits</li>
-<li>Compare the digit distribution to Benford’s expected probabilities</li>
-<li>Flag anomalies using a <span class="math inline">\(\chi^2\)</span> (Chi-squared) test (checks whether the difference between predicted results and actual values is statistically significant)</li>
-</ul>
-<p>Here is the <a href="https://nicom2000.shinyapps.io/benford/">Benford’s Law Anomaly Detector</a> I made.</p>
-<p>Click the link above to launch the live app hosted on <strong>shinyapps.io</strong>.</p>
-<hr>
-<section id="what-is-benfords-law" class="level1">
-<h1>🔍What is Benford’s Law?</h1>
-<p>Although Simon Newcomb first noted the mathematical property, today’s widely known <strong>Benford’s Law</strong> is a curious statistical principle used in <strong>anomaly detection</strong>. It reveals that in many real-world datasets, small leading digits (i.e.&nbsp;<em>1</em>) are counter-intuitively more likely to occur than large digits. This pattern seems to be present in a wide range of cases, ranging from:</p>
-<ul>
-<li><p>🗳 election results;</p></li>
-<li><p>🏡 street addresses;</p></li>
-<li><p>📊 financial data;</p></li>
-<li><p>⚰️ mortality statistics;</p></li>
-<li><p>🧪 to molecular weights.</p></li>
-</ul>
+<p>I built this Shiny app to explore a question auditors face when reviewing thousands of transactions. <strong>Which amounts deserve a closer look?</strong> The detector compares the digits in a column of amounts with the frequencies predicted by Benford’s law.</p>
+<div class="benford-actions">
+<p><a href="https://nicom2000.shinyapps.io/benford/" class="launch-detector" target="_blank" rel="noopener">Open the detector →</a> <a href="examples/Ledger.csv" download="Ledger.csv">Download sample ledger</a> <span class="sample-meta">CSV · 10,000 transactions</span></p>
+</div>
+<section id="what-is-benfords-law" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-benfords-law">What is Benford’s law?</h2>
+<p>If you picked a transaction at random, would its amount be just as likely to start with 9 as with 1? In many real-world datasets, <strong>1 appears about 30.1% of the time</strong> and <strong>9 only about 4.6%</strong>.</p>
+<p>Simon Newcomb first noted this curious pattern, now known as Benford’s law. Researchers have explored it in financial data, election results, mortality statistics and even molecular weights. Whether it makes sense to apply the law depends on how the numbers arose.</p>
+<section id="the-formula-behind-the-pattern" class="level3 benford-formula">
+<h3 class="anchored" data-anchor-id="the-formula-behind-the-pattern">The formula behind the pattern</h3>
+<p>For a first significant digit <span class="math inline">\(d\)</span> from 1 to 9, the probability is</p>
+<p><span class="math display">\[P(d) = \log_{10}\left(1 + \frac{1}{d}\right)\]</span></p>
+<p>The logarithm is base 10. To find the first significant digit, ignore the sign and any leading zeros. For example, <strong>0.014</strong>, <strong>−1.40</strong> and <strong>140</strong> all begin with <strong>1</strong>.</p>
+</section>
+</section>
+<section id="explore-the-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="explore-the-distribution">Explore the distribution</h2>
+<p>I created a synthetic ledger with 10,000 transactions. In a second version, I changed some amounts to fall just below a hypothetical <strong>$5,000 approval threshold</strong>. Switch between the distributions to see which digit stands out.</p>
+<div class="benford-figure">
+<div class="digit-choices" role="group" aria-label="First-digit distribution">
+  <button type="button" aria-pressed="true">Expected</button>
+  <button type="button" aria-pressed="false">Original</button>
+  <button type="button" aria-pressed="false">Adjusted</button>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="htmlwidget-91d0ca4c6e4a155cbe73" style="width:100%;height:319px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-91d0ca4c6e4a155cbe73">{"x":{"visdat":{"67c43f231452":["function () ","plotlyVisDat"]},"cur_data":"67c43f231452","attrs":{"67c43f231452":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[0.3010299956639812,0.17609125905568124,0.12493873660829993,0.09691001300805642,0.079181246047624818,0.066946789630613221,0.057991946977686733,0.051152522447381291,0.045757490560675143],"y":[1,2,3,4,5,6,7,8,9],"type":"bar","orientation":"h","cliponaxis":false,"hovertemplate":"Digit %{y} · %{x:.2%}<extra><\/extra>","inherit":true},"67c43f231452.1":{"x":[0.3010299956639812,0.17609125905568124,0.12493873660829993,0.09691001300805642,0.079181246047624818,0.066946789630613221,0.057991946977686733,0.051152522447381291,0.045757490560675143],"y":[1,2,3,4,5,6,7,8,9],"z":null,"type":"scatter","mode":"markers","marker":{"symbol":"line-ns","size":20,"line":{"width":2}},"hovertemplate":"Expected · %{x:.2%}<extra><\/extra>","inherit":false},"67c43f231452.2":{"x":[0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002],"y":[1,2,3,4,5,6,7,8,9],"z":null,"text":["30.10%","17.61%","12.49%","9.69%","7.92%","6.69%","5.80%","5.12%","4.58%"],"type":"scatter","mode":"text","textposition":"middle right","hoverinfo":"skip","cliponaxis":false,"inherit":false}},"layout":{"height":330,"margin":{"b":34,"l":29,"t":8,"r":56},"showlegend":false,"dragmode":false,"bargap":0.46000000000000002,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","xaxis":{"domain":[0,1],"automargin":true,"range":[0,0.34000000000000002],"tickformat":".0%","dtick":0.10000000000000001,"fixedrange":true,"zeroline":false,"title":""},"yaxis":{"domain":[0,1],"automargin":true,"range":[9.5,0.5],"dtick":1,"fixedrange":true,"showgrid":false,"title":""},"scene":{"zaxis":{"title":[]}},"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":[0.3010299956639812,0.17609125905568124,0.12493873660829993,0.09691001300805642,0.079181246047624818,0.066946789630613221,0.057991946977686733,0.051152522447381291,0.045757490560675143],"y":[1,2,3,4,5,6,7,8,9],"type":"bar","orientation":"h","cliponaxis":false,"hovertemplate":["Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>","Digit %{y} · %{x:.2%}<extra><\/extra>"],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.3010299956639812,0.17609125905568124,0.12493873660829993,0.09691001300805642,0.079181246047624818,0.066946789630613221,0.057991946977686733,0.051152522447381291,0.045757490560675143],"y":[1,2,3,4,5,6,7,8,9],"type":"scatter","mode":"markers","marker":{"color":"rgba(255,127,14,1)","symbol":"line-ns","size":20,"line":{"color":"rgba(255,127,14,1)","width":2}},"hovertemplate":["Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>","Expected · %{x:.2%}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"line":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002,0.33700000000000002],"y":[1,2,3,4,5,6,7,8,9],"text":["30.10%","17.61%","12.49%","9.69%","7.92%","6.69%","5.80%","5.12%","4.58%"],"type":"scatter","mode":"text","textposition":["middle right","middle right","middle right","middle right","middle right","middle right","middle right","middle right","middle right"],"hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip"],"cliponaxis":false,"marker":{"color":"rgba(44,160,44,1)","line":{"color":"rgba(44,160,44,1)"}},"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"line":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":{"render":[{"code":"\nfunction(el, x, series) {\n  const figure = el.closest('.benford-figure');\n  const buttons = figure.querySelectorAll('.digit-choices button');\n  const notes = figure.querySelectorAll('.digit-note');\n  let selected = 0;\n  function draw() {\n    const style = getComputedStyle(document.body);\n    const color = key => style.getPropertyValue(key).trim();\n    const values = series[selected];\n    const colors = values.map((v,i) => selected === 2 && i === 3 ?\n      color('--digit-focus') : color('--ink-link'));\n    Plotly.restyle(el, {x:[values],\n      'marker.color':[colors]}, [0]);\n    Plotly.restyle(el, {text:[values.map(v => (100*v).toFixed(2)+'%')], 'textfont.color':color('--ink')}, [2]);\n    Plotly.restyle(el, {visible:selected !== 0, 'marker.line.color':color('--ink')}, [1]);\n    Plotly.relayout(el, {'font.color':color('--ink'), 'xaxis.gridcolor':color('--rule')});\n    buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i === selected)));\n    notes.forEach((note,i) => note.hidden = i !== selected);\n  }\n  buttons.forEach((b,i) => b.addEventListener('click', () => { selected=i; draw(); }));\n  new MutationObserver(draw).observe(document.body, {attributes:true, attributeFilter:['class']});\n  draw();\n}","data":[[0.3010299956639812,0.17609125905568124,0.12493873660829993,0.09691001300805642,0.079181246047624818,0.066946789630613221,0.057991946977686733,0.051152522447381291,0.045757490560675143],[0.30320000000000003,0.17610000000000001,0.12609999999999999,0.099699999999999997,0.075800000000000006,0.064699999999999994,0.055599999999999997,0.052699999999999997,0.046100000000000002],[0.27989999999999998,0.15970000000000001,0.1153,0.17780000000000001,0.0688,0.058900000000000001,0.050200000000000002,0.047699999999999999,0.041700000000000001]]}]}}</script>
+</div>
+</div>
+<div aria-live="polite" class="digit-reading">
+  <p class="digit-note">Each bar shows the probability of a leading digit under Benford’s law. About 1 in 10 amounts would start with 4.</p>
+  <p class="digit-note" hidden="">In the original ledger, <strong>997 amounts (9.97%)</strong> start with 4. The vertical markers show the expected shares. For 4, the expectation is 9.69%.</p>
+  <p class="digit-note" hidden="">In the adjusted ledger, <strong>1,778 amounts (17.78%)</strong> start with 4. That’s 8.09 percentage points above the expected marker at 9.69%.</p>
+</div>
+</div>
+</section>
+<section id="try-the-sample-ledger" class="level2">
+<h2 class="anchored" data-anchor-id="try-the-sample-ledger">Try the sample ledger</h2>
+<ol type="1">
+<li><a href="examples/Ledger.csv" download="Ledger.csv">Download the CSV</a> and <a href="https://nicom2000.shinyapps.io/benford/" target="_blank" rel="noopener">open the Shiny app</a>.</li>
+<li>Choose the file and select <code>Original_AUD</code> as the amount column. Review the first-digit results.</li>
+<li>Switch to <code>Adjusted_AUD</code> and compare the frequency of 4 with the expected distribution.</li>
+</ol>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 100%">
-</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ledger column</th>
+<th style="text-align: right;">Starts with 4</th>
+<th style="text-align: right;"><span class="math inline">\(\chi^2\)</span> (8 df)</th>
+<th style="text-align: right;"><em>p</em>-value</th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
-<td><h2 id="generalised-benfords-law-the-formula-behind-the-pattern" class="anchored" data-anchor-id="what-is-benfords-law">📐 Generalised Benford’s Law: The Formula Behind the Pattern</h2></td>
+<td style="text-align: left;"><code>Original_AUD</code></td>
+<td style="text-align: right;">9.97%</td>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: right;">0.7844</td>
 </tr>
 <tr class="even">
-<td>The probability that a number begins with digit <em>d</em> (from 1 through 9) is:</td>
-</tr>
-<tr class="odd">
-<td><span class="math display">\[P(d) = \log_{10} \left(1 + \frac{1}{d} \right)\]</span></td>
-</tr>
-<tr class="even">
-<td>Where:</td>
-</tr>
-<tr class="odd">
-<td><ul>
-<li><p><span class="math inline">\(P(d)\)</span> is the probability that the first digit is <span class="math inline">\(d\)</span></p></li>
-<li><p>The logarithm is base-10</p></li>
-<li><p>This formula shows why <strong>1</strong> appears about <strong>30.1%</strong> of the time, while <strong>9</strong> only shows up around <strong>4.6%</strong></p></li>
-</ul></td>
+<td style="text-align: left;"><code>Adjusted_AUD</code></td>
+<td style="text-align: right;">17.78%</td>
+<td style="text-align: right;">752.39</td>
+<td style="text-align: right;">&lt; 0.0001</td>
 </tr>
 </tbody>
 </table>
+<p>The chi-squared test compares <strong>all nine digits</strong>. At the 5% significance level, only the adjusted ledger shows a statistically significant deviation.</p>
+<section id="what-would-i-investigate-next" class="level3">
+<h3 class="anchored" data-anchor-id="what-would-i-investigate-next">What would I investigate next?</h3>
+<p>In a first-two-digit analysis, I’d look at amounts starting with <strong>49</strong>. There are <strong>945</strong> in the adjusted ledger. That includes amounts such as $49 and $490, so I’d narrow the review to transactions from $4,900 up to but excluding $5,000 and check the invoices and approval records.</p>
+<div class="reference-note">
+<p><strong>Just below the threshold</strong> · The original ledger has <strong>23</strong> transactions in that range. The adjusted ledger has <strong>877</strong>. That difference of <strong>854</strong> matches the number of amounts I deliberately changed.</p>
+</div>
 </section>
-<section id="benfords-law-expected-distribution" class="level1">
-<h1>📊 Benford’s Law Expected Distribution</h1>
-<p>The plot below shows the probability distribution predicted by Benford’s Law for the first digit (1–9). As you can see, the digit 1 appears ~30% of the time, while 9 appears less than 5%.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-ffb506407835d1c27b7c" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-ffb506407835d1c27b7c">{"x":{"data":[{"orientation":"v","width":0.89999999999999991,"base":0,"x":[1],"y":[0.3010299956639812],"text":"factor(digit): 1<br />probability: 0.30103000<br />factor(digit): 1","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(8,48,107,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"1","legendgroup":"1","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000013,"base":0,"x":[2],"y":[0.17609125905568124],"text":"factor(digit): 2<br />probability: 0.17609126<br />factor(digit): 2","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(8,81,156,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"2","legendgroup":"2","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[3],"y":[0.12493873660829993],"text":"factor(digit): 3<br />probability: 0.12493874<br />factor(digit): 3","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(33,113,181,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"3","legendgroup":"3","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[4],"y":[0.09691001300805642],"text":"factor(digit): 4<br />probability: 0.09691001<br />factor(digit): 4","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(66,146,198,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"4","legendgroup":"4","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[5],"y":[0.079181246047624818],"text":"factor(digit): 5<br />probability: 0.07918125<br />factor(digit): 5","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(107,174,214,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"5","legendgroup":"5","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[6],"y":[0.066946789630613221],"text":"factor(digit): 6<br />probability: 0.06694679<br />factor(digit): 6","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(158,202,225,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"6","legendgroup":"6","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[7],"y":[0.057991946977686733],"text":"factor(digit): 7<br />probability: 0.05799195<br />factor(digit): 7","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(191,211,230,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"7","legendgroup":"7","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.89999999999999947,"base":0,"x":[8],"y":[0.051152522447381291],"text":"factor(digit): 8<br />probability: 0.05115252<br />factor(digit): 8","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(175,198,220,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"8","legendgroup":"8","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.89999999999999858,"base":0,"x":[9],"y":[0.045757490560675143],"text":"factor(digit): 9<br />probability: 0.04575749<br />factor(digit): 9","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(158,187,210,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"9","legendgroup":"9","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1],"y":[0.3010299956639812],"text":"30.10%","hovertext":"factor(digit): 1<br />probability: 0.30103000<br />factor(digit): 1<br />label: 30.10%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"1","legendgroup":"1","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[2],"y":[0.17609125905568124],"text":"17.61%","hovertext":"factor(digit): 2<br />probability: 0.17609126<br />factor(digit): 2<br />label: 17.61%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"2","legendgroup":"2","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[3],"y":[0.12493873660829993],"text":"12.49%","hovertext":"factor(digit): 3<br />probability: 0.12493874<br />factor(digit): 3<br />label: 12.49%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"3","legendgroup":"3","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[4],"y":[0.09691001300805642],"text":"9.69%","hovertext":"factor(digit): 4<br />probability: 0.09691001<br />factor(digit): 4<br />label: 9.69%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"4","legendgroup":"4","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[5],"y":[0.079181246047624818],"text":"7.92%","hovertext":"factor(digit): 5<br />probability: 0.07918125<br />factor(digit): 5<br />label: 7.92%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"5","legendgroup":"5","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[6],"y":[0.066946789630613221],"text":"6.69%","hovertext":"factor(digit): 6<br />probability: 0.06694679<br />factor(digit): 6<br />label: 6.69%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"6","legendgroup":"6","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[7],"y":[0.057991946977686733],"text":"5.80%","hovertext":"factor(digit): 7<br />probability: 0.05799195<br />factor(digit): 7<br />label: 5.80%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"7","legendgroup":"7","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[8],"y":[0.051152522447381291],"text":"5.12%","hovertext":"factor(digit): 8<br />probability: 0.05115252<br />factor(digit): 8<br />label: 5.12%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"8","legendgroup":"8","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[9],"y":[0.045757490560675143],"text":"4.58%","hovertext":"factor(digit): 9<br />probability: 0.04575749<br />factor(digit): 9<br />label: 4.58%","textfont":{"size":18.897637795275593,"color":"rgba(255,255,51,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"9","legendgroup":"9","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":47.61477791614778,"r":9.2984640929846396,"b":47.422166874221666,"l":54.860938148609378},"plot_bgcolor":"rgba(34,34,34,1)","paper_bgcolor":"rgba(34,34,34,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":18.596928185969279},"title":{"text":"<b> Benford's Law Probability Distribution <\/b>","font":{"color":"rgba(255,255,255,1)","family":"","size":22.316313823163139},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,9.5999999999999996],"tickmode":"array","ticktext":["1","2","3","4","5","6","7","8","9"],"tickvals":[1,2,3,4,5,6,6.9999999999999991,8,9],"categoryorder":"array","categoryarray":["1","2","3","4","5","6","7","8","9"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":4.6492320464923198,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(221,221,221,1)","family":"","size":14.877542548775427},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(68,68,68,1)","gridwidth":0.8453149175440583,"zeroline":false,"anchor":"y","title":{"text":"Leading Digit","font":{"color":"rgba(255,255,255,1)","family":"","size":18.596928185969279}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0,0.33113299523037931],"tickmode":"array","ticktext":["0%","10%","20%","30%"],"tickvals":[0,0.10000000000000002,0.20000000000000004,0.30000000000000004],"categoryorder":"array","categoryarray":["0%","10%","20%","30%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":4.6492320464923198,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(221,221,221,1)","family":"","size":14.87754254877543},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(68,68,68,1)","gridwidth":0.8453149175440583,"zeroline":false,"anchor":"x","title":{"text":"Probability","font":{"color":"rgba(255,255,255,1)","family":"","size":18.596928185969279}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.877542548775427},"title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":18.596928185969279}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"1a89429a27aae":{"x":{},"y":{},"fill":{},"type":"bar"},"1a8947883554b":{"x":{},"y":{},"fill":{},"label":{}}},"cur_data":"1a89429a27aae","visdat":{"1a89429a27aae":["function (y) ","x"],"1a8947883554b":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</section>
+<section id="interpreting-the-results" class="level2">
+<h2 class="anchored" data-anchor-id="interpreting-the-results">Interpreting the results</h2>
+<div class="reference-note">
+<p><strong>An unusual pattern is a reason to investigate.</strong> It cannot establish fraud on its own. Fixed prices, reporting thresholds and the way a sample was selected can all explain deviations.</p>
 </div>
-</div>
+<p>Use naturally occurring amounts that span several orders of magnitude. Assigned values such as invoice numbers, postcodes and street addresses are poor candidates.</p>
+<details>
+<summary>
+How do the statistical measures differ?
+</summary>
+<ul>
+<li><strong>Chi-squared</strong> tests whether the overall distribution differs significantly from the expected pattern. With large samples, even small differences can be significant.</li>
+<li><strong>Mean absolute deviation (MAD)</strong> summarises the size of the differences, regardless of their direction.</li>
+<li><strong>Standardised residuals</strong> show which digits appear more or less often than expected relative to their sampling variability. Reviewing many digits increases the chance of finding an apparent outlier.</li>
+</ul>
+</details>
 
 
 </section>
@@ -278,6 +489,19 @@ window.Quarto = {
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

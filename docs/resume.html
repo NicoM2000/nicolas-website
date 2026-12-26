@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Resume – Nicolas Moinard</title>
+<title>Résumé – Nicolas Moinard</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -42,10 +42,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3b3a1b88915a572f254f0096915d5cc9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d73bc97cbd4d4348f30cecf908ff0e23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-75fa86bd59bdfcf1c596e84296a482c1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,9 +78,170 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -96,36 +259,47 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link active" href="./resume.html" aria-current="page"> 
-<span class="menu-text">Resume</span></a>
+<span class="menu-text">Résumé</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Certifications</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./cgt.html"> 
-<span class="menu-text">CGT Calculator</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tools" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tools</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tools">    
+        <li>
+    <a class="dropdown-item" href="./cgt.html">
+ <span class="dropdown-text">CGT Calculator</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./fbt.html"> 
-<span class="menu-text">FBT Calculator</span></a>
+        <li>
+    <a class="dropdown-item" href="./fbt.html">
+ <span class="dropdown-text">Fringe Benefits Tax</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./benford.html"> 
-<span class="menu-text">Benford’s Law Anomaly Detector</span></a>
+        <li>
+    <a class="dropdown-item" href="./benford.html">
+ <span class="dropdown-text">Benford’s Law Anomaly Detector</span></a>
   </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./contact.html"> 
 <span class="menu-text">Contact</span></a>
   </li>  
 </ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/nicolas-m-02409916b/"> <i class="bi bi-linkedin" role="img" aria-label="Nicolas Moinard on LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -138,21 +312,21 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#education" id="toc-education" class="nav-link active" data-scroll-target="#education">🎓 Education</a></li>
-  <li><a href="#certifications" id="toc-certifications" class="nav-link" data-scroll-target="#certifications">📂 Certifications</a></li>
-  <li><a href="#professional-experience" id="toc-professional-experience" class="nav-link" data-scroll-target="#professional-experience">👨‍💼 Professional Experience</a></li>
-  <li><a href="#volunteering" id="toc-volunteering" class="nav-link" data-scroll-target="#volunteering">🙌 Volunteering</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">📬 References</a></li>
+  <ul class="collapse">
+  <li><a href="#education" id="toc-education" class="nav-link active" data-scroll-target="#education">Education</a></li>
+  <li><a href="#professional-experience" id="toc-professional-experience" class="nav-link" data-scroll-target="#professional-experience">Professional Experience</a></li>
+  <li><a href="#volunteering" id="toc-volunteering" class="nav-link" data-scroll-target="#volunteering">Volunteering</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Resume</h1>
+<h1 class="title">Résumé</h1>
 </div>
 
 
@@ -170,10 +344,11 @@ ul.task-list li input[type="checkbox"] {
 
 
 <section id="education" class="level2">
-<h2 class="anchored" data-anchor-id="education">🎓 Education</h2>
-<p><strong>Bachelor of Business (Honours) | Accounting</strong><br>
-<em>Queensland University of Technology (QUT), Brisbane</em><br>
-Jul 2024 – Jul 2027 | International Merit Scholarship</p>
+<h2 class="anchored" data-anchor-id="education">Education</h2>
+<section id="bachelor-of-business-honours-accounting" class="level3">
+<h3 class="anchored" data-anchor-id="bachelor-of-business-honours-accounting">Bachelor of Business (Honours) | Accounting</h3>
+<p><span class="organisation">Queensland University of Technology (QUT), Brisbane</span><br>
+<span class="entry-date">Jul 2024 – Jul 2027 | International Merit Scholarship</span></p>
 <ul>
 <li><p>Graduated with Distinction for the Bachelor of Business (Accounting) - July 2026</p></li>
 <li><p><em>Courses</em>: Financial Accounting, Management Accounting, Company Accounting, Taxation, Audit &amp; Assurance, Business Law, Corporations Law, Business Analytics, Fundamentals of Finance, Qualitative and Quantitative Research Methods</p></li>
@@ -191,7 +366,7 @@ Jul 2024 – Jul 2027 | International Merit Scholarship</p>
 <li><p>Prepare a client’s company tax income return including drafting a tax reconciliation showing the difference between the accounting net profit and taxable income; and</p></li>
 <li><p>Calculate a range of financial ratios for a client, compare these against the budget, investigate and explain variances and prepare a one-page financial dashboard for presentation to a client.</p></li>
 </ul></li>
-<li><p><u><strong>Research Project</strong></u>: <em>Are Sensitivity Disclosures Timely and Market-Relevant? Evidence from ASX-Listed Firms</em>, investigates whether such disclosures made by listed companies can provide investors and other financial statement users with relevant and timely information regarding the economic realities of goodwill-bearing cash-generating units</p></li>
+<li><p><u><strong>Research Project</strong></u> — <em>The Informational Value of Goodwill Impairment Sensitivity Disclosures: Evidence from Australia</em>. I examine whether the presence and severity of warnings in ASX-listed firms’ sensitivity disclosures are associated with subsequent goodwill impairments, and whether the relationship between reported goodwill and share prices differs between firms with and without warnings.</p></li>
 <li><p><em>Achievements &amp; Extra-curriculars</em>:</p>
 <ul>
 <li><p>Chartered Accountants Australia and New Zealand Prize 2025</p></li>
@@ -202,42 +377,35 @@ Jul 2024 – Jul 2027 | International Merit Scholarship</p>
 </p></li>
 </ul></li>
 </ul>
-<p><strong>Cert. III, IV &amp; Diploma | Accounting &amp; Bookkeeping</strong><br>
-<em>TAFE Queensland, Brisbane</em><br>
-Feb 2023 – Jun 2024</p>
+</section>
+<section id="cert.-iii-iv-diploma-accounting-bookkeeping" class="level3">
+<h3 class="anchored" data-anchor-id="cert.-iii-iv-diploma-accounting-bookkeeping">Cert. III, IV &amp; Diploma | Accounting &amp; Bookkeeping</h3>
+<p><span class="organisation">TAFE Queensland, Brisbane</span><br>
+<span class="entry-date">Feb 2023 – Jun 2024</span></p>
 <ul>
 <li><p><em>BAS Agent Skillset</em>: BAS, IAS, PAYG Withholding, PAYG Instalments, Payroll, FBT, LCT, FTC, WET</p></li>
 <li><p><em>Accounting Principles</em>: Financial &amp; Company Accounting, Management Accounting, Budgeting &amp; Forecasting, Income Tax Returns for Individuals, XERO Software, HandiTax Software, Excel Spreadsheet</p></li>
 <li><p><em>Achievements</em>: Graduate of the Year 2023 &amp; 2024 Double Award</p></li>
 </ul>
-<p><strong>Advanced Federal Diploma | Hospitality Management</strong><br>
-<em>VATEL Switzerland</em><br>
-Aug 2018 – Mar 2021</p>
+</section>
+<section id="advanced-federal-diploma-hospitality-management" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-federal-diploma-hospitality-management">Advanced Federal Diploma | Hospitality Management</h3>
+<p><span class="organisation">VATEL Switzerland</span><br>
+<span class="entry-date">Aug 2018 – Mar 2021</span></p>
 <ul>
 <li><p><em>Courses</em>: Marketing, Financial Management &amp; Cost Control, Human Resources, IT, Tourism Economics, Swiss Taxation, Hospitality Sales, Multicultural Management, Mandarin, Spanish</p></li>
 <li><p><em>Alternate Weeks</em>: Front Office, Housekeeping, Restaurant, Bar, Banqueting, Kitchen, Pastry, F&amp;B control</p></li>
 <li><p><em>2 Internships</em>: domestic (Switzerland) and international (Vietnam)</p></li>
 <li><p><em>Achievements</em>: Triple Awards for Best Student in Swiss Taxation, Human Resources &amp; Capstone Business Project (in charge of Finance)</p></li>
 </ul>
-<hr>
 </section>
-<section id="certifications" class="level2">
-<h2 class="anchored" data-anchor-id="certifications">📂 Certifications</h2>
-<ul>
-<li>Grant Thornton - Audit Simulation on Forage</li>
-<li>KPMG - Data Analytics Job Simulation on Forage</li>
-<li>Google - Data Analytics Specialisation Certificate</li>
-<li>Xero - Level 3 &amp; Payroll Certified</li>
-<li>CFA Institute Investment Foundations<strong>®</strong> Certificate</li>
-<li>Bloomberg Finance Fundamentals, Market Concepts and Environmental Social Governance Certificates</li>
-<li>West Virginia University - Forensic Accounting and Fraud Examination</li>
-</ul>
-<hr>
 </section>
 <section id="professional-experience" class="level2">
-<h2 class="anchored" data-anchor-id="professional-experience">👨‍💼 Professional Experience</h2>
-<p><strong>Business Advisory Intern – Vincents, Brisbane</strong><br>
-Nov – Dec 2025</p>
+<h2 class="anchored" data-anchor-id="professional-experience">Professional Experience</h2>
+<section id="business-advisory-intern" class="level3">
+<h3 class="anchored" data-anchor-id="business-advisory-intern">Business Advisory Intern</h3>
+<p><span class="organisation">Vincents, Brisbane</span><br>
+<span class="entry-date">Nov – Dec 2025</span></p>
 <p>Under QUT’s Work-Integrated Learning Program, I gained hands-on exposure in preparing:</p>
 <ul>
 <li>Income Tax Returns for Individuals, Trusts, Companies and Partnerships</li>
@@ -246,31 +414,42 @@ Nov – Dec 2025</p>
 <li>Workpapers to a quality standard set by the Division</li>
 <li>Alignment Journals and other adjustments</li>
 </ul>
-<p><strong>Bookkeeping Intern – Link Advisors, Brisbane</strong><br>
-Jan – Apr 2024</p>
+</section>
+<section id="bookkeeping-intern" class="level3">
+<h3 class="anchored" data-anchor-id="bookkeeping-intern">Bookkeeping Intern</h3>
+<p><span class="organisation">Link Advisors, Brisbane</span><br>
+<span class="entry-date">Jan – Apr 2024</span></p>
 <ul>
 <li>Performed A/P and A/R reconciliations, ensuring accurate supplier and customer balances</li>
 <li>Managed automation rules in Dext and Hubdoc to streamline document capture and coding</li>
 <li>Supported BAS and IAS reconciliation and lodgement processes</li>
 <li>Reviewed payroll, including timesheets, data entry, and payroll reconciliation</li>
 </ul>
-<p><strong>Tutor – Lingua Franca School, Brisbane</strong><br>
-Jun 2023 – Apr 2024</p>
+</section>
+<section id="tutor" class="level3">
+<h3 class="anchored" data-anchor-id="tutor">Tutor</h3>
+<p><span class="organisation">Lingua Franca School, Brisbane</span><br>
+<span class="entry-date">Jun 2023 – Apr 2024</span></p>
 <ul>
 <li>Delivered private and group French lessons to adult learners, from Beginner to Advanced levels.</li>
 <li>Tutored students preparing for the DELF exam.</li>
 <li>Created and reviewed course materials.</li>
 </ul>
-<p><strong>Front Office All-Rounder – Marriott Hotel, Brisbane</strong><br>
-Aug – Oct 2022<br>
--Working Holiday Visa-</p>
+</section>
+<section id="front-office-all-rounder" class="level3">
+<h3 class="anchored" data-anchor-id="front-office-all-rounder">Front Office All-Rounder</h3>
+<p><span class="organisation">Marriott Hotel, Brisbane</span><br>
+<span class="entry-date">Aug – Oct 2022 · Working Holiday Visa</span></p>
 <ul>
 <li>Performed check-ins and check-outs as per Marriott standards of procedures.</li>
 <li>Addressed customer inquiries over the switchboard and liaised with other departments.</li>
 <li>Prepared VIP amenities prior to guest arrival.</li>
 </ul>
-<p><strong>Finance Trainee – Sofitel Saigon Plaza, Vietnam</strong><br>
-May – Jul 2022</p>
+</section>
+<section id="finance-trainee" class="level3">
+<h3 class="anchored" data-anchor-id="finance-trainee">Finance Trainee</h3>
+<p><span class="organisation">Sofitel Saigon Plaza, Vietnam</span><br>
+<span class="entry-date">May – Jul 2022</span></p>
 <ul>
 <li>Administered credit control over 40 accounts receivable daily.</li>
 <li>Arranged payment plan with creditors to optimise collection.</li>
@@ -280,8 +459,11 @@ May – Jul 2022</p>
 <li>Prepared credit meetings.</li>
 <li>Ensured proper financial record classification as per Accor standards.</li>
 </ul>
-<p><strong>F&amp;B Management Trainee – Sofitel Saigon Plaza, Vietnam</strong><br>
-Feb – Jul 2020</p>
+</section>
+<section id="fb-management-trainee" class="level3">
+<h3 class="anchored" data-anchor-id="fb-management-trainee">F&amp;B Management Trainee</h3>
+<p><span class="organisation">Sofitel Saigon Plaza, Vietnam</span><br>
+<span class="entry-date">Feb – Jul 2020</span></p>
 <ul>
 <li>Coordinated reopening project of the Hotel’s gastronomic restaurant.</li>
 <li>Implemented rebranding as “Bistro le 17”; presented project to management and owner.</li>
@@ -289,22 +471,31 @@ Feb – Jul 2020</p>
 <li>Conducted competitor survey and analysis.</li>
 <li>Created and conducted staff training.</li>
 </ul>
-<p><strong>F&amp;B Intern – President Wilson Hotel, Switzerland</strong><br>
-Feb – Jul 2020</p>
+</section>
+<section id="fb-intern" class="level3">
+<h3 class="anchored" data-anchor-id="fb-intern">F&amp;B Intern</h3>
+<p><span class="organisation">President Wilson Hotel, Switzerland</span><br>
+<span class="entry-date">Feb – Jul 2020</span></p>
 <ul>
 <li>Provided high-class service for “Bayview” restaurant (1* Michelin, 17/20 Gault&amp;Millau).</li>
 <li>Delivered VIP services as a Room service attendant for the Presidential Suite.</li>
 </ul>
-<p><strong>Professional Placement – Vatel Hotel, Switzerland</strong><br>
-2018 – 2021 (Casual)</p>
+</section>
+<section id="professional-placement" class="level3">
+<h3 class="anchored" data-anchor-id="professional-placement">Professional Placement</h3>
+<p><span class="organisation">Vatel Hotel, Switzerland</span><br>
+<span class="entry-date">2018 – 2021 (Casual)</span></p>
 <ul>
 <li>Operations across all the Hotel’s Departments, shift leader for junior students.</li>
 </ul>
-<hr>
+</section>
 </section>
 <section id="volunteering" class="level2">
-<h2 class="anchored" data-anchor-id="volunteering">🙌 Volunteering</h2>
-<p><strong>Vice-President – QUT Accountancy Students’ Association (Nov 2024–Now)</strong></p>
+<h2 class="anchored" data-anchor-id="volunteering">Volunteering</h2>
+<section id="vice-president" class="level3">
+<h3 class="anchored" data-anchor-id="vice-president">Vice-President</h3>
+<p><span class="organisation">QUT Accountancy Students’ Association</span><br>
+<span class="entry-date">Nov 2024–Now</span></p>
 <ul>
 <li><p>Strengthening and expanding partnerships with 24+ corporate sponsors, ensuring long-term engagement and value for both sides</p></li>
 <li><p>Pitched at CA ANZ two consecutive years to present the Society’s prospectus and find new sponsors</p></li>
@@ -313,25 +504,28 @@ Feb – Jul 2020</p>
 <li><p>Overseeing digital workspaces by designing and implementing workflow systems that improve team productivity</p></li>
 <li><p>Providing strategic leadership to guide the club’s direction, culture, and long-term growth</p></li>
 </ul>
-<p><strong>AMEP Tutor – TAFE Brisbane (Feb–May 2023)</strong></p>
+</section>
+<section id="amep-tutor" class="level3">
+<h3 class="anchored" data-anchor-id="amep-tutor">AMEP Tutor</h3>
+<p><span class="organisation">TAFE Brisbane</span><br>
+<span class="entry-date">Feb–May 2023</span></p>
 <ul>
 <li><p>Provided in-class education support for humanitarian migrants in ESL language development</p></li>
 <li><p>Interpreted role-plays to assist NAATI students in simulated tests</p></li>
 </ul>
-<p><strong>Cash Register Operator – Lifeline Bookfest (Jan 2023)</strong></p>
+</section>
+<section id="cash-register-operator" class="level3">
+<h3 class="anchored" data-anchor-id="cash-register-operator">Cash Register Operator</h3>
+<p><span class="organisation">Lifeline Bookfest</span><br>
+<span class="entry-date">Jan 2023</span></p>
 <ul>
-<li>Supported cashier duties &amp; customer service at the Bookfest held in Brisbane<br>
-</li>
+<li>Supported cashier duties &amp; customer service at the Bookfest held in Brisbane</li>
 </ul>
-<hr>
+</section>
 </section>
 <section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">📬 References</h2>
-<p>Chris Tinta, Director, LINK ACCOUNTING<br>
-<a href="mailto:chris@link.com.au">chris@link.com.au</a></p>
-<p>David Marley, Leading Teacher, TAFE Qld<br>
-<a href="mailto:david.marley@tafeqld.edu.au">david.marley@tafeqld.edu.au</a></p>
-<hr>
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p><em>Available on demand</em></p>
 
 
 </section>
@@ -339,6 +533,19 @@ Feb – Jul 2020</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

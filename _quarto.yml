@@ -1,32 +1,35 @@
 project:
   type: website
   output-dir: docs
+  resources: [".nojekyll"]
 
 website:
-  title: "Nicolas Moinard"
-  description: "Emerging Accountant | Qualified Bookkeeper | Trilingual"
+  title: Nicolas Moinard
+  description: Accounting honours student at QUT and qualified bookkeeper
   navbar:
+    background: "#183648"
     left:
-      - text: "Home"
-        href: index.qmd
-      - text: "Resume"
+      - text: Résumé
         href: resume.qmd
-      - text: "Certifications"
-        href: projects.qmd
-      - text: "CGT Calculator"
-        href: cgt.qmd
-      - text: "FBT Calculator"
-        href: fbt.qmd
-      - text: "Benford's Law Anomaly Detector"
-        href: benford.qmd
-      - text: "Contact"
-        href: contact.qmd
-      
+      - projects.qmd
+      - text: Tools
+        menu:
+          - cgt.qmd
+          - fbt.qmd
+          - benford.qmd
+      - contact.qmd
+    right:
+      - icon: linkedin
+        aria-label: Nicolas Moinard on LinkedIn
+        href: https://www.linkedin.com/in/nicolas-m-02409916b/
 
 format:
   html:
-    theme: darkly
-    toc: true
+    theme:
+      dark: darkly
+      light: cosmo
+    css: styles.css
     include-in-header:
       text: |
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    toc: true
