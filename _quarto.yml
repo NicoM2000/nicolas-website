@@ -5,6 +5,7 @@ project:
 
 website:
   title: Nicolas Moinard
+  site-url: https://nicolasmoinard.github.io/
   description: Accounting honours student at QUT and qualified bookkeeper
   navbar:
     background: "#183648"
@@ -21,7 +22,7 @@ website:
     right:
       - icon: linkedin
         aria-label: Nicolas Moinard on LinkedIn
-        href: https://www.linkedin.com/in/nicolas-m-02409916b/
+        href: https://www.linkedin.com/in/nicolasmoinard/
 
 format:
   html:
