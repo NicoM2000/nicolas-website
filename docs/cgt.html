@@ -77,6 +77,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -292,7 +321,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://www.linkedin.com/in/nicolas-m-02409916b/"> <i class="bi bi-linkedin" role="img" aria-label="Nicolas Moinard on LinkedIn">
+    <a class="nav-link" href="https://www.linkedin.com/in/nicolasmoinard/"> <i class="bi bi-linkedin" role="img" aria-label="Nicolas Moinard on LinkedIn">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -313,17 +342,66 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-is-capital-gains-tax-cgt" id="toc-what-is-capital-gains-tax-cgt" class="nav-link active" data-scroll-target="#what-is-capital-gains-tax-cgt">What is Capital Gains Tax (CGT)?</a></li>
-  <li><a href="#cgt-concessions-and-roll-over" id="toc-cgt-concessions-and-roll-over" class="nav-link" data-scroll-target="#cgt-concessions-and-roll-over">CGT Concessions and Roll-over</a></li>
-  <li><a href="#calculation-of-net-capital-gains" id="toc-calculation-of-net-capital-gains" class="nav-link" data-scroll-target="#calculation-of-net-capital-gains">Calculation of Net Capital Gains</a></li>
-  <li><a href="#the-discount-method" id="toc-the-discount-method" class="nav-link" data-scroll-target="#the-discount-method">The Discount Method</a>
+  <li><a href="#about-the-calculator" id="toc-about-the-calculator" class="nav-link active" data-scroll-target="#about-the-calculator">About the calculator</a></li>
+  <li><a href="#introduction-to-capital-gains-tax-cgt" id="toc-introduction-to-capital-gains-tax-cgt" class="nav-link" data-scroll-target="#introduction-to-capital-gains-tax-cgt">Introduction to Capital Gains Tax (CGT)</a>
   <ul class="collapse">
-  <li><a href="#the-2026-reform" id="toc-the-2026-reform" class="nav-link" data-scroll-target="#the-2026-reform">The 2026 Reform</a></li>
-  <li><a href="#existing-cgt-discount-rules" id="toc-existing-cgt-discount-rules" class="nav-link" data-scroll-target="#existing-cgt-discount-rules">Existing CGT discount rules</a></li>
-  <li><a href="#changes-from-1-july-2027" id="toc-changes-from-1-july-2027" class="nav-link" data-scroll-target="#changes-from-1-july-2027">Changes from 1 July 2027</a></li>
+  <li><a href="#what-is-cgt" id="toc-what-is-cgt" class="nav-link" data-scroll-target="#what-is-cgt">What is CGT?</a></li>
+  <li><a href="#what-is-a-cgt-asset" id="toc-what-is-a-cgt-asset" class="nav-link" data-scroll-target="#what-is-a-cgt-asset">What is a CGT asset?</a></li>
+  <li><a href="#common-cgt-events" id="toc-common-cgt-events" class="nav-link" data-scroll-target="#common-cgt-events">Common CGT events</a></li>
+  <li><a href="#acquisition-and-disposal-dates" id="toc-acquisition-and-disposal-dates" class="nav-link" data-scroll-target="#acquisition-and-disposal-dates">Acquisition and disposal dates</a></li>
   </ul></li>
-  <li><a href="#the-indexation-method" id="toc-the-indexation-method" class="nav-link" data-scroll-target="#the-indexation-method">The Indexation Method</a></li>
-  <li><a href="#cgt-consequences-of-death" id="toc-cgt-consequences-of-death" class="nav-link" data-scroll-target="#cgt-consequences-of-death">CGT Consequences of Death</a></li>
+  <li><a href="#exemptions-and-special-asset-categories" id="toc-exemptions-and-special-asset-categories" class="nav-link" data-scroll-target="#exemptions-and-special-asset-categories">Exemptions and special asset categories</a>
+  <ul class="collapse">
+  <li><a href="#pre-cgt-assets" id="toc-pre-cgt-assets" class="nav-link" data-scroll-target="#pre-cgt-assets">Pre-CGT assets</a></li>
+  <li><a href="#cars-collectables-and-personal-use-assets" id="toc-cars-collectables-and-personal-use-assets" class="nav-link" data-scroll-target="#cars-collectables-and-personal-use-assets">Cars, collectables and personal-use assets</a></li>
+  <li><a href="#depreciating-assets-and-trading-stock" id="toc-depreciating-assets-and-trading-stock" class="nav-link" data-scroll-target="#depreciating-assets-and-trading-stock">Depreciating assets and trading stock</a></li>
+  <li><a href="#main-residence-exemption" id="toc-main-residence-exemption" class="nav-link" data-scroll-target="#main-residence-exemption">Main residence exemption</a></li>
+  </ul></li>
+  <li><a href="#calculating-a-capital-gain-or-capital-loss" id="toc-calculating-a-capital-gain-or-capital-loss" class="nav-link" data-scroll-target="#calculating-a-capital-gain-or-capital-loss">Calculating a capital gain or capital loss</a>
+  <ul class="collapse">
+  <li><a href="#basic-calculation" id="toc-basic-calculation" class="nav-link" data-scroll-target="#basic-calculation">Basic calculation</a></li>
+  <li><a href="#capital-proceeds" id="toc-capital-proceeds" class="nav-link" data-scroll-target="#capital-proceeds">Capital proceeds</a></li>
+  <li><a href="#six-elements-of-the-cost-base" id="toc-six-elements-of-the-cost-base" class="nav-link" data-scroll-target="#six-elements-of-the-cost-base">Six elements of the cost base</a></li>
+  </ul></li>
+  <li><a href="#methods-of-calculating-capital-gains" id="toc-methods-of-calculating-capital-gains" class="nav-link" data-scroll-target="#methods-of-calculating-capital-gains">Methods of calculating capital gains</a>
+  <ul class="collapse">
+  <li><a href="#the-other-method" id="toc-the-other-method" class="nav-link" data-scroll-target="#the-other-method">The other method</a></li>
+  <li><a href="#the-discount-method" id="toc-the-discount-method" class="nav-link" data-scroll-target="#the-discount-method">The discount method</a></li>
+  <li><a href="#the-historical-indexation-method" id="toc-the-historical-indexation-method" class="nav-link" data-scroll-target="#the-historical-indexation-method">The historical indexation method</a></li>
+  </ul></li>
+  <li><a href="#calculating-the-net-capital-gain-and-additional-income-tax" id="toc-calculating-the-net-capital-gain-and-additional-income-tax" class="nav-link" data-scroll-target="#calculating-the-net-capital-gain-and-additional-income-tax">Calculating the net capital gain and additional income tax</a>
+  <ul class="collapse">
+  <li><a href="#applying-capital-losses" id="toc-applying-capital-losses" class="nav-link" data-scroll-target="#applying-capital-losses">Applying capital losses</a></li>
+  <li><a href="#general-calculation-sequence" id="toc-general-calculation-sequence" class="nav-link" data-scroll-target="#general-calculation-sequence">General calculation sequence</a></li>
+  <li><a href="#additional-income-tax-attributable-to-cgt" id="toc-additional-income-tax-attributable-to-cgt" class="nav-link" data-scroll-target="#additional-income-tax-attributable-to-cgt">Additional income tax attributable to CGT</a></li>
+  <li><a href="#treatment-by-entity-type" id="toc-treatment-by-entity-type" class="nav-link" data-scroll-target="#treatment-by-entity-type">Treatment by entity type</a></li>
+  </ul></li>
+  <li><a href="#cgt-concessions-and-rollovers" id="toc-cgt-concessions-and-rollovers" class="nav-link" data-scroll-target="#cgt-concessions-and-rollovers">CGT concessions and rollovers</a>
+  <ul class="collapse">
+  <li><a href="#small-business-cgt-concessions" id="toc-small-business-cgt-concessions" class="nav-link" data-scroll-target="#small-business-cgt-concessions">Small business CGT concessions</a></li>
+  <li><a href="#cgt-rollovers" id="toc-cgt-rollovers" class="nav-link" data-scroll-target="#cgt-rollovers">CGT rollovers</a></li>
+  </ul></li>
+  <li><a href="#special-circumstances" id="toc-special-circumstances" class="nav-link" data-scroll-target="#special-circumstances">Special circumstances</a>
+  <ul class="collapse">
+  <li><a href="#inherited-assets-and-deceased-estates" id="toc-inherited-assets-and-deceased-estates" class="nav-link" data-scroll-target="#inherited-assets-and-deceased-estates">Inherited assets and deceased estates</a></li>
+  <li><a href="#shares-etfs-and-managed-funds" id="toc-shares-etfs-and-managed-funds" class="nav-link" data-scroll-target="#shares-etfs-and-managed-funds">Shares, ETFs and managed funds</a></li>
+  <li><a href="#crypto-assets" id="toc-crypto-assets" class="nav-link" data-scroll-target="#crypto-assets">Crypto assets</a></li>
+  <li><a href="#joint-ownership" id="toc-joint-ownership" class="nav-link" data-scroll-target="#joint-ownership">Joint ownership</a></li>
+  <li><a href="#tax-residency" id="toc-tax-residency" class="nav-link" data-scroll-target="#tax-residency">Tax residency</a></li>
+  </ul></li>
+  <li><a href="#the-2026-reform" id="toc-the-2026-reform" class="nav-link" data-scroll-target="#the-2026-reform">The 2026 CGT reform</a>
+  <ul class="collapse">
+  <li><a href="#legislative-developments" id="toc-legislative-developments" class="nav-link" data-scroll-target="#legislative-developments">Legislative developments</a></li>
+  <li><a href="#main-changes" id="toc-main-changes" class="nav-link" data-scroll-target="#main-changes">Main changes</a></li>
+  <li><a href="#transitional-arrangements" id="toc-transitional-arrangements" class="nav-link" data-scroll-target="#transitional-arrangements">Transitional arrangements</a></li>
+  <li><a href="#new-residential-dwellings-and-affordable-housing" id="toc-new-residential-dwellings-and-affordable-housing" class="nav-link" data-scroll-target="#new-residential-dwellings-and-affordable-housing">New residential dwellings and affordable housing</a></li>
+  </ul></li>
+  <li><a href="#record-keeping" id="toc-record-keeping" class="nav-link" data-scroll-target="#record-keeping">Record keeping</a></li>
+  <li><a href="#legislation-and-further-reading" id="toc-legislation-and-further-reading" class="nav-link" data-scroll-target="#legislation-and-further-reading">Legislation and further reading</a>
+  <ul class="collapse">
+  <li><a href="#legislation" id="toc-legislation" class="nav-link" data-scroll-target="#legislation">Legislation</a></li>
+  <li><a href="#australian-taxation-office" id="toc-australian-taxation-office" class="nav-link" data-scroll-target="#australian-taxation-office">Australian Taxation Office</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -350,168 +428,1046 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="https://nicom2000.shinyapps.io/cgt_calculator/">Open the Australian CGT calculator</a></p>
-<p>Choose the income year of the sale and enter each disposal for one taxpayer. The calculator covers 2024–25 to 2026–27. For resident individuals it estimates the extra income tax by comparing tax before and after the net gain, excluding offsets and Medicare.</p>
-<p><a href="#the-2026-reform">Changes from 1 July 2027</a> fall outside these estimates. See the <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents">ATO resident rates</a>.</p>
-<section id="what-is-capital-gains-tax-cgt" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-capital-gains-tax-cgt">What is Capital Gains Tax (CGT)?</h2>
-<p>CGT is levied on profit derived from the disposal of a CGT asset acquired <strong><em>on or after 20 September 1985</em></strong>, where the realisation is <u><strong><em>not</em></strong></u> undertaken in the ordinary course of carrying on a business; otherwise, the gain will be assessable under s6-5.</p>
-<p>According to s108-5(2), CGT assets encompass: land and buildings (including rental properties), shares in a company, units in a unit trust, rights and options, leases, goodwill, debts owed to a taxpayer, foreign currency, and cryptocurrencies (such as Bitcoin).</p>
-<p>The net capital gain for the income year forms part of assessable income (section 102-5).</p>
-<p>However, if an overall net capital loss arises, the amount is not deductible in the income year it occurred. Instead, it is <strong><em>carried forward indefinitely (quarantined) and applied to future capital gains</em></strong>.</p>
-<p>Selling an asset is one example of a CGT event. Two common events are listed below.</p>
-<ul>
-<li><p><strong>A1</strong>: <em>Disposal of a CGT Asset</em><br>
-These include the change of legal ownership (sale, transfer, exchange, gift) of such assets, where timing is usually determined by the date when the contract is signed or the date of settlement in the absence of a contract.</p></li>
-<li><p><strong>C1</strong>: <em>Loss or Destruction of a CGT Asset</em><br>
-Here, the timing will depend on whether the taxpayer receives compensation in respect to this event.</p>
-<ol type="a">
-<li>If the CGT asset is insured, a CGT event occurs when the taxpayer first receives compensation/insurance payment.</li>
-<li>If the CGT asset is not insured, C1 occurs when the destruction or loss happens or is first discovered. <em>Note: a capital loss generally arises to the extent that the reduced cost base exceeds capital proceeds.</em></li>
-</ol></li>
-</ul>
+<p><a href="https://nicolasmoinard-cgt-calculator.share.connect.posit.cloud/">Open the Australian CGT calculator</a></p>
+<section id="about-the-calculator" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-calculator">About the calculator</h2>
+<p>The Australian Capital Gains Tax (CGT) calculator estimates capital gains and losses for disposals by one taxpayer in an income year. Select the relevant income year and enter each disposal. The calculator covers <strong>2024–25, 2025–26 and 2026–27</strong>.</p>
+<p>For Australian-resident individuals, the calculator estimates the additional income tax attributable to a net capital gain by comparing income tax before and after including the gain in taxable income. The estimate excludes tax offsets, the Medicare levy and Medicare levy surcharge.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope and limitations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The educational material on this page is based on my lecture notes and covers a broader range of CGT rules than the calculator necessarily implements. In particular, complex trust distributions, residency changes, inherited assets, main residence exemptions and small business concessions may require separate calculations or additional information.</p>
+<p>The <a href="#the-2026-reform">CGT reforms applying from 1 July 2027</a> are outside the calculator’s supported income years.</p>
+<p>This resource is provided for general educational purposes. It does not determine an individual’s tax liability or replace advice from a registered tax agent. Refer to the applicable legislation and ATO guidance for your circumstances.</p>
+</div>
+</div>
+<p><em>Legislation and guidance reviewed as at 1 January 2027. Unless otherwise indicated, the following sections describe the CGT rules applicable to the calculator’s supported income years.</em></p>
 </section>
-<section id="cgt-concessions-and-roll-over" class="level2">
-<h2 class="anchored" data-anchor-id="cgt-concessions-and-roll-over">CGT Concessions and Roll-over</h2>
-<p>Division 118 lists Exempt CGT Assets. Common ones include:</p>
-<ul>
-<li><p>s118-5(a): a car, motorcycle or similar vehicle designed to carry less than one tonne or fewer than nine passengers.</p></li>
-<li><p>s118-10(1): a <strong><em>collectable acquired for a market value of $500 or less</em></strong>, exclusive of GST.<br>
-<em>Note: prior carried-forward collectable losses can only be applied against collectable gains<br>
-According to s108-10(2), collectables are assets used or kept mainly for the taxpayer’s personal use or enjoyment. They include: artwork, jewellery, an antique, a coin or medallion, a rare portfolio, manuscript or book, a postage stamp or a first-day cover, interest/debt arising/option/right to acquire any of the above assets and antiques (at least 100 years old from the CGT event date).</em></p></li>
-<li><p>s118-10(3): a <strong><em>personal-use asset acquired for $10,000 or less</em></strong>, exclusive of GST<br>
-<em>Note: personal use capital losses are disregarded/lost. If an asset is both a personal use asset and a collectible, the latter will apply. Includes boats, furniture, electrical goods and household items (including pets).</em></p></li>
-<li><p>s118-24: a depreciable asset disposed of after 21 September 1999 under Division 40.<br>
-Instead, this will give rise to an assessable balancing adjustment (gain) or a deductible balancing adjustment (loss) under s40-285.<br>
-<em>Note: unlike other assets, buildings are subject to the special 2.5% capital works allowance under Div 43, which is not the same as depreciation. Hence, buildings are CGT assets, provided they were acquired post-CGT introduction date.</em></p></li>
-<li><p>s118-25: trading stock (inventory) under Division 70</p></li>
-<li><p>s118-37(1)(c): gambling winnings or prizes</p></li>
-<li><p>subdiv 118-B: an individual’s main residence, usually to the extent that it has not been used for income-producing activities other than rental income, where the main residence is rented for up to six years.</p></li>
-</ul>
-<p>To avoid double taxation, the anti-overlap provision allows events that are subject to both income tax and CGT to be exempt from the latter. Furthermore, Division 152 provides several CGT reliefs when a small business is being sold.</p>
-<p><strong><em>CGT deferrals</em></strong> typically occur when there is a change in the entity owning the CGT asset without a change in the underlying ownership. However, s122-25(2) specifies several assets not subject to rollover relief, such as depreciating assets, trading stock, collectables and personal use assets. Hence, limited situations of rollover exist:</p>
-<ul>
-<li><p><em>Disposal of an Asset by an Individual or Trustee to a Wholly-Owned Company</em></p></li>
-<li><p><em>Disposal of an Asset from a Partnership to a Company</em></p></li>
-<li><p><em>Replacement Asset Rollover Events</em></p></li>
-<li><p><em>Small Business (&lt;$10M) Restructure Rollover</em></p></li>
-</ul>
+<section id="introduction-to-capital-gains-tax-cgt" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-capital-gains-tax-cgt">Introduction to Capital Gains Tax (CGT)</h2>
+<section id="what-is-cgt" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-cgt">What is CGT?</h3>
+<p>In Australia, CGT forms part of the income tax system rather than operating as a separate tax. A net capital gain is included in assessable income under section 102-5 of the <em>Income Tax Assessment Act 1997</em> (ITAA 1997).</p>
+<p>CGT is generally levied on profit derived from the disposal of a CGT asset acquired on or after <strong><em>20 September 1985</em></strong> (start of CGT regime), where the realisation is not undertaken in the ordinary course of carrying on a business; otherwise, the gain will be assessable under s 6-5. Under the rules applying before 1 July 2027, gains and losses from the disposal CGT assets acquired before that date (pre-CGT assets) are generally disregarded, subject to exceptions. For example, significant capital improvements to a pre-CGT asset may themselves constitute separate post-CGT assets.</p>
+<p>A taxpayer may make a capital gain or capital loss when a CGT event occurs. Selling an asset is a common CGT event, but a gain or loss can also arise when an asset is lost, destroyed, transferred or otherwise ceases to exist. If an overall net capital loss arises, the amount is not deductible in the income year it occurred. Instead, it is <strong><em>carried forward indefinitely (quarantined) and applied to future capital gains</em></strong>.</p>
 </section>
-<section id="calculation-of-net-capital-gains" class="level2">
-<h2 class="anchored" data-anchor-id="calculation-of-net-capital-gains">Calculation of Net Capital Gains</h2>
-<p>In essence, the process goes as follows:</p>
-<p><em>Current year gross capital gain (held for &gt;12 months)<br>
-Current year gross capital gain (held for &lt;12 months)<br>
-Less: current year gross capital loss<br>
-Less: previous year capital losses carried-forward<br>
-Equals: Notional net capital gain<br>
-Less: CGT Discount</em></p>
-<p>Where Gross Capital Gain = <strong>Capital Proceeds</strong> minus <strong>Cost Base (or Reduced Cost Base)</strong>:</p>
+<section id="what-is-a-cgt-asset" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-a-cgt-asset">What is a CGT asset?</h3>
+<p>Section 108-5 broadly defines a CGT asset as property, or a legal or equitable right that is not property. Common examples include:</p>
 <ul>
-<li><p><strong>Capital Proceeds</strong> are the <strong><em>gross</em></strong> amount of consideration as per the sales contract, even if the taxpayer actually received less due to incidental costs. This is because those amounts (e.g.&nbsp;agent’s fees, brokerage…) form part of the cost base. However, 6 modification rules might come into play:<br>
-</p>
+<li><p>Real estate, including rental properties, vacant land and commercial premises.</p></li>
+<li><p>Shares, exchange-traded fund (ETF) units and units in managed funds.</p></li>
+<li><p>Goodwill, licences, leases and contractual rights.</p></li>
+<li><p>Options, debts and other financial interests.</p></li>
+<li><p>Crypto assets held as investments.</p></li>
+</ul>
+<p>Foreign currency and foreign-currency financial arrangements may also be subject to special taxation rules. The applicable treatment depends on the nature of the asset and transaction.</p>
+</section>
+<section id="common-cgt-events" class="level3">
+<h3 class="anchored" data-anchor-id="common-cgt-events">Common CGT events</h3>
+<p>Division 104 identifies different CGT events and their timing and calculation rules. Common events are listed below.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Event</th>
+<th style="text-align: left;">Provision</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">General timing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">s 104-10</td>
+<td style="text-align: left;">Disposal of a CGT asset, such as a sale or gift</td>
+<td style="text-align: left;">When the disposal contract is entered into or, if there is no contract, when ownership changes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">s 104-20</td>
+<td style="text-align: left;">Loss or destruction of a CGT asset</td>
+<td style="text-align: left;">When compensation is first received; if none, when the loss is discovered or destruction occurs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;">s 104-25</td>
+<td style="text-align: left;">Cancellation, surrender, expiry or similar ending of an intangible asset</td>
+<td style="text-align: left;">When a contract ending the asset is entered into or, if none, when the asset ends</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;">s 104-35</td>
+<td style="text-align: left;">Creation of a contractual or other right</td>
+<td style="text-align: left;">When the contract is entered into or the right is created</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">G1</td>
+<td style="text-align: left;">s 104-135</td>
+<td style="text-align: left;">Certain non-assessable capital payments in respect of shares</td>
+<td style="text-align: left;">When the payment is made</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">G3</td>
+<td style="text-align: left;">s 104-145</td>
+<td style="text-align: left;">Qualifying declaration that shares or other financial instruments are worthless</td>
+<td style="text-align: left;">When the relevant declaration is made</td>
+</tr>
+</tbody>
+</table>
+<p>Different CGT events can have different rules for determining the amount of a capital gain or capital loss. The general calculations on this page primarily illustrate CGT event A1.</p>
+<div class="reference-note">
+<p>The comprehensive list of CGT events can be found on the ATO’s <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/cgt-events">website</a>.</p>
+</div>
+</section>
+<section id="acquisition-and-disposal-dates" class="level3">
+<h3 class="anchored" data-anchor-id="acquisition-and-disposal-dates">Acquisition and disposal dates</h3>
+<p>The acquisition date determines whether a CGT asset is a pre-CGT asset and may affect eligibility for the discount or indexation method. Under s 109-5, the ordinary acquisition time for a contractual purchase is generally the date the contract is entered into.</p>
+<p>For CGT event A1, the disposal date is generally the date of the sale contract rather than the date the transaction settles. Special acquisition and disposal rules apply to some assets and transactions.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Contract date versus settlement date
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An individual signs a contract to sell an investment property on 20 June 2026. Settlement takes place on 15 July 2026.</p>
+<p>Assuming CGT event A1 applies, the disposal occurs in the <strong>2025–26 income year</strong>, even though the sale proceeds are received in the following income year.</p>
+</div>
+</div>
+</div>
+<p><strong>Further reading:</strong> <a href="https://www.legislation.gov.au/C2004A05138/latest">ITAA 1997 — Parts 3-1 and 3-3</a> · <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/List-of-CGT-assets-and-exemptions/">ATO — List of CGT assets and exemptions</a> · <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/Acquiring-CGT-assets/">ATO — Acquiring CGT assets</a>.</p>
+</section>
+</section>
+<section id="exemptions-and-special-asset-categories" class="level2">
+<h2 class="anchored" data-anchor-id="exemptions-and-special-asset-categories">Exemptions and special asset categories</h2>
+<p>Division 118 provides exemptions and other rules that allow specified capital gains or capital losses to be disregarded. The following subsections look into common ones.</p>
+<section id="pre-cgt-assets" class="level3">
+<h3 class="anchored" data-anchor-id="pre-cgt-assets">Pre-CGT assets</h3>
+<p>Under the rules applicable through 30 June 2027, a gain or loss from the disposal of an asset acquired before 20 September 1985 is generally disregarded (s 104-10(5) for CGT event A1).</p>
+<p>Exceptions can apply, including to certain major capital improvements and changes in underlying ownership. The post-2027 treatment of pre-CGT assets is explained in the <a href="#the-2026-reform">reform section</a>.</p>
+</section>
+<section id="cars-collectables-and-personal-use-assets" class="level3">
+<h3 class="anchored" data-anchor-id="cars-collectables-and-personal-use-assets">Cars, collectables and personal-use assets</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Asset category</th>
+<th style="text-align: left;">General CGT treatment</th>
+<th style="text-align: left;">Legislative reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cars, motorcycles and similar vehicles</td>
+<td style="text-align: left;">Capital gains and losses are generally disregarded</td>
+<td style="text-align: left;">s 118-5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Collectables</td>
+<td style="text-align: left;">Gains and losses are generally disregarded where the first element of the cost base is $500 or less; special rules apply to interests in collectables and sets</td>
+<td style="text-align: left;">ss 108-10, 108-15 and 118-10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Personal-use assets</td>
+<td style="text-align: left;">Gains are generally disregarded where the first element of the cost base is $10,000 or less; capital losses are disregarded irrespective of cost</td>
+<td style="text-align: left;">ss 108-20, 108-25 and 118-10</td>
+</tr>
+</tbody>
+</table>
+<p>For tax purposes, a car is generally a motor vehicle (other than a motorcycle or similar vehicle) designed to carry less than one tonne and fewer than nine passengers (s 995-1).</p>
+<p><u><strong>Collectables</strong></u> are specified assets kept or used primarily for personal enjoyment. Examples include artwork, jewellery, antiques, coins, rare books and stamps. <strong>Capital losses from collectables may only reduce capital gains from collectables</strong>. Unused allowable collectable losses remain separately carried forward.</p>
+<p><u><strong>Personal-use assets</strong></u> include assets such as recreational boats, furniture and household goods held primarily for personal use or enjoyment. Collectables are treated separately. A capital loss from a personal-use asset cannot reduce gains from any other asset, i.e., they are <strong><em>disregarded</em></strong>.</p>
+<p>Where assets would ordinarily be disposed of as a set, special rules prevent the threshold from being applied separately to each individual item. Thresholds refer to the relevant statutory amount, with GST adjustments made where applicable rather than automatically excluding GST for every taxpayer.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Personal-use asset and collectable
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An individual sells a recreational boat purchased for $15,000 for $11,000. The $4,000 economic loss is disregarded because it relates to a personal-use asset.</p>
+<p>The same individual sells a collectable purchased for $2,000 for $1,400. Assuming no other relevant costs, the $600 allowable collectable loss can only reduce a capital gain from another collectable. It cannot reduce a gain on investment shares.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="depreciating-assets-and-trading-stock" class="level3">
+<h3 class="anchored" data-anchor-id="depreciating-assets-and-trading-stock">Depreciating assets and trading stock</h3>
+<p>Where a depreciating asset is used solely for taxable purposes, capital gains and losses arising from a relevant balancing adjustment event are generally disregarded under s 118-24. Division 40 may instead produce an assessable or deductible balancing adjustment (s 40-285).</p>
+<p>If the asset has also been used for non-taxable purposes, CGT event K7 can apply to the non-taxable-use component. Capital works deductions for buildings under Division 43 are distinct from depreciation under Division 40; their effect on cost bases is discussed below.</p>
+<p>Capital gains and losses relating to trading stock are generally disregarded under s 118-25, with the relevant income tax treatment determined under the ordinary income and trading stock rules.</p>
+<p>Certain gains associated with gambling, games or competitions are also disregarded under s 118-37, subject to the requirements of the provision.</p>
+</section>
+<section id="main-residence-exemption" class="level3">
+<h3 class="anchored" data-anchor-id="main-residence-exemption">Main residence exemption</h3>
+<p>Subdivision 118-B generally allows an individual to disregard a capital gain or capital loss from a dwelling that qualifies as their main residence. The exemption may extend to associated land of up to two hectares used primarily for private or domestic purposes, subject to the statutory conditions.</p>
+<section id="full-and-partial-exemptions" class="level4">
+<h4 class="anchored" data-anchor-id="full-and-partial-exemptions">Full and partial exemptions</h4>
+<p>A full exemption will commonly apply when a resident individual uses the dwelling as their main residence throughout the relevant ownership period and does not use it to produce assessable income.</p>
+<p>A partial exemption may arise when the dwelling was the taxpayer’s main residence for only part of the ownership period, or part of it was used to produce assessable income.</p>
+<p>In straightforward cases of time-based apportionment under s 118-185, the non-exempt portion can be illustrated as:</p>
+<p><span class="math display">\[
+\text{Non-exempt gain}
+=
+\text{Capital gain}
+\times
+\frac{\text{Non-main-residence days}}
+{\text{Days in ownership period}}
+\]</span></p>
+<p>Other provisions can change the calculation, including rules governing income-producing use of part of the dwelling and the first use of a home to produce income.</p>
+</section>
+<section id="the-six-year-absence-rule" class="level4">
+<h4 class="anchored" data-anchor-id="the-six-year-absence-rule">The six-year absence rule</h4>
+<p>Under s 118-145, an individual who stops occupying a dwelling as their main residence may choose to continue treating it as their main residence:</p>
+<ul>
+<li>Without a time limit during periods when it is not used to produce assessable income.</li>
+<li>For up to six years of income-producing use during an absence, subject to the requirements of the provision.</li>
+</ul>
+<p>Where the individual genuinely re-establishes the dwelling as their main residence before a subsequent absence, a new absence period may be available. Generally, another dwelling cannot simultaneously be treated as their main residence for the same period, subject to limited exceptions.</p>
+<p>The rule does not automatically exempt every rental property: the dwelling must first qualify as the taxpayer’s main residence.</p>
+</section>
+<section id="home-first-used-to-produce-income" class="level4">
+<h4 class="anchored" data-anchor-id="home-first-used-to-produce-income">Home first used to produce income</h4>
+<p>Under s 118-192, a taxpayer may be treated as having acquired their home for its market value when it is first used to produce assessable income. This applies only where the statutory conditions are met, including the requirement that a full exemption would have been available immediately before that first income-producing use.</p>
+<p>Foreign-resident restrictions may prevent or limit access to the main residence exemption. More complex circumstances should be assessed individually.</p>
+<p><strong>Further reading:</strong> <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/List-of-CGT-assets-and-exemptions/">ATO — List of CGT assets and exemptions</a> · <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/Property-and-capital-gains-tax/Your-main-residence---home/Eligibility-for-main-residence-exemption/">ATO — Main residence exemption</a> · <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/Property-and-capital-gains-tax/Your-main-residence-%28home%29/Treating-former-home-as-main-residence/">ATO — Treating a former home as a main residence</a>.</p>
+</section>
+</section>
+</section>
+<section id="calculating-a-capital-gain-or-capital-loss" class="level2">
+<h2 class="anchored" data-anchor-id="calculating-a-capital-gain-or-capital-loss">Calculating a capital gain or capital loss</h2>
+<section id="basic-calculation" class="level3">
+<h3 class="anchored" data-anchor-id="basic-calculation">Basic calculation</h3>
+<p>For an ordinary disposal under CGT event A1, a capital gain arises when capital proceeds exceed the cost base:</p>
+<p><span class="math display">\[
+\text{Capital gain} = \text{Capital proceeds} - \text{Cost base}
+\]</span></p>
+<p>A capital loss arises when capital proceeds are less than the reduced cost base:</p>
+<p><span class="math display">\[
+\text{Capital loss} = \text{Reduced cost base} - \text{Capital proceeds}
+\]</span></p>
+<p>The resulting gain or loss is expressed as a positive amount. If the capital proceeds fall between the reduced cost base and the applicable cost base, there is neither a capital gain nor a capital loss. Exemptions and other special provisions may modify the outcome.</p>
+</section>
+<section id="capital-proceeds" class="level3">
+<h3 class="anchored" data-anchor-id="capital-proceeds">Capital proceeds</h3>
+<p>Under s 116-20, capital proceeds generally comprise money received or receivable and the market value of property received or receivable in connection with a CGT event.</p>
+<p>For example, selling an asset for $150,000 and paying a $3,000 selling commission does not ordinarily mean that capital proceeds are $147,000. The proceeds are $150,000, while the commission may form part of the cost base as an incidental cost.</p>
+<p>Subdivision 116-A contains six principal modification rules:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modification rule</th>
+<th style="text-align: left;">Provision</th>
+<th style="text-align: left;">General purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Market value substitution</td>
+<td style="text-align: left;">s 116-30</td>
+<td style="text-align: left;">Substitutes market value in prescribed circumstances, including certain gifts and non-arm’s-length dealings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Apportionment</td>
+<td style="text-align: left;">s 116-40</td>
+<td style="text-align: left;">Allocates proceeds reasonably where amounts relate to more than one relevant event</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Non-receipt</td>
+<td style="text-align: left;">s 116-45</td>
+<td style="text-align: left;">Reduces proceeds not received where the statutory conditions, including recovery requirements, are satisfied</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Repayment</td>
+<td style="text-align: left;">s 116-50</td>
+<td style="text-align: left;">Adjusts proceeds for qualifying repayments or related compensation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Assumption of liability</td>
+<td style="text-align: left;">s 116-55</td>
+<td style="text-align: left;">Includes specified liabilities assumed by another entity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Misappropriation</td>
+<td style="text-align: left;">s 116-60</td>
+<td style="text-align: left;">Reduces proceeds for qualifying misappropriated amounts</td>
+</tr>
+</tbody>
+</table>
+<p>Market value substitution can also apply to acquisition costs under s 112-20. For foreign-currency transactions, convert relevant amounts to Australian dollars using the applicable exchange-rate rules at the relevant times. GST payable and input tax credits can affect proceeds and cost-base amounts.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Gift of an investment asset
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An individual transfers investment shares to a family member without receiving payment. Their cost base is $12,000 and their market value at the time of the gift is $20,000.</p>
+<p>Assuming the market value substitution rule applies and no exemption or rollover is available:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: right;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Deemed capital proceeds</td>
+<td style="text-align: right;">$20,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Less: cost base</td>
+<td style="text-align: right;">($12,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Capital gain before losses and discounts</td>
+<td style="text-align: right;"><strong>$8,000</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="six-elements-of-the-cost-base" class="level3">
+<h3 class="anchored" data-anchor-id="six-elements-of-the-cost-base">Six elements of the cost base</h3>
+<p>Section 110-25 provides five elements of the cost base. An amount must meet the statutory requirements to be included.</p>
 <ol type="1">
-<li>Market Value Substitution (S116-30): if no capital proceeds received (e.g.&nbsp;gift) or partially valued, the proceeds are revalued at market value as parties must be dealing at arm’s length.<br>
-</li>
-<li>Apportionment Rule (S116-40): when proceeds relate to more than one CGT event (e.g.&nbsp;sale of land and building), they must be reasonably apportioned (no need for independent valuation).<br>
-</li>
-<li>Non-Receipt Rule (S116-45): proceeds can be reduced by unpaid amounts or bad debts if they exist.<br>
-</li>
-<li>Repaid Rule (S116-50): proceeds can be reduced if the taxpayer decides to repay part of those proceeds to the purchaser. Includes giving back property as well.<br>
-</li>
-<li>Assumption of Liability Rule (S116-55): sometimes, the purchaser may not directly pay the full amount but will assume the liability of an outstanding amount (e.g.&nbsp;the buyer’s loan) as consideration.</li>
-<li>Misappropriation Rule (S116-60): proceeds may be decreased if the taxpayer’s agent or employee misappropriates (theft, etc.) all or part of the proceeds.</li>
-</ol></li>
-<li><p><strong>Cost Base</strong> is the sum of 5 elements<br>
-</p>
-<ol type="1">
-<li>Acquisition costs: money paid to acquire an asset<br>
-</li>
-<li>Incidental costs: incurred in acquiring CGT asset + disposing of the asset (stamp duty, legal fees, real estate agent fees…)<br>
-</li>
-<li>Non-capital ownership costs: additional related expenditures such as interest, repairs and maintenance, council rates, land tax, body corporate and insurance that <strong><em>WERE NOT PREVIOUSLY CLAIMED</em></strong> as a deduction.</li>
+<li><p>Acquisition consideration: purchase price, market value of given property.</p></li>
+<li><p>Incidental costs incurred in acquiring and disposing of the asset: stamp duty, brokerage, eligible legal fees, agent’s commission, valuation expenses.<br>
+<em>Note: borrowing costs (loan application fees, mortgage registration fees, loan interest expenses…) are not part of CB2.</em></p></li>
+<li><p>Non-capital costs of owning the asset: additional related expenditures such as interest, repairs and maintenance, council rates, land tax, body corporate and insurance that <strong><em>WERE NOT PREVIOUSLY CLAIMED</em></strong> as a deduction.<br>
+<em>Note: Third-element ownership costs generally require the asset to have been acquired on or after 21 August 1991. They cannot generally include amounts that have been deducted or can be deducted; they are also excluded from the reduced cost base and from historical indexation.</em></p></li>
+<li><p>Capital improvement costs: costs not deductible under s 8-1, s 25-10 (repairs) and not depreciable under Div 40 (e.g.&nbsp;initial repairs, built-in furniture…)</p></li>
+<li><p>Title or rights costs (uncommon): a capital expenditure incurred to establish, preserve or defend the title to or right over an asset.</p></li>
+</ol>
+<p>Sections 110-45(1A) and 110-50(1A) introduce a sixth <em>negative</em> element.</p>
+<ol start="6" type="1">
+<li>Amounts which Reduce the Cost Base (Div 43):</li>
 </ol>
 <ul>
-<li>Applies only to non-income-producing assets acquired after 20 August 1991.</li>
-<li>Does not qualify for indexation.<br>
-</li>
+<li><p>For an income-producing property acquired <strong><em>on or after 7:30 pm 13 May 1997</em></strong>, its cost base must be reduced by the accumulated Div 43 claims made since acquisition. If before that date, they are disregarded. <em>Note: Div 43 = 2.5% deduction per annum of the original construction cost of the building (40-year capital work allowance).</em></p></li>
+<li><p>In simpler terms: the sixth element applies only if: income-producing CGT building AND acquired on/after 13 May 1997 AND previous Div 43 claimed in taxpayer’s tax return.</p></li>
 </ul>
-<ol start="4" type="1">
-<li>Capital Improvement Costs: costs not deductible under 8-1, 25-10 (repairs) and not depreciable under Div 40 (e.g.&nbsp;initial repairs, built-in closet).<br>
-</li>
-<li>Title Costs (not common): capital expenditure incurred to establish, preserve or defend the title to or right over the asset (legal fees).<br>
-</li>
-<li>Negative Element or Amounts which Reduce the Cost Base (Div 43)</li>
+</section>
+</section>
+<section id="methods-of-calculating-capital-gains" class="level2">
+<h2 class="anchored" data-anchor-id="methods-of-calculating-capital-gains">Methods of calculating capital gains</h2>
+<p>Under the rules applicable through 30 June 2027, three principal methods are available for determining capital gains.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">General application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Other method</td>
+<td style="text-align: left;">Subtract the unindexed cost base from capital proceeds; applies where neither of the other methods is available</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Discount method</td>
+<td style="text-align: left;">Eligible gains on assets satisfying the minimum holding period and other requirements</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Historical indexation method</td>
+<td style="text-align: left;">Eligible gains on assets acquired by the September 1999 cutoff and held for at least 12 months</td>
+</tr>
+</tbody>
+</table>
+<p>The availability and effect of a method may depend on the taxpayer’s entity type, residency, asset characteristics and other capital gains and losses in the income year.</p>
+<section id="the-other-method" class="level3">
+<h3 class="anchored" data-anchor-id="the-other-method">The other method</h3>
+<p>Where neither historical indexation nor the CGT discount applies, calculate the capital gain using the unindexed cost base. For example, a gain on an investment asset acquired after September 1999 and sold within 12 months will generally be non-discountable.</p>
+</section>
+<section id="the-discount-method" class="level3">
+<h3 class="anchored" data-anchor-id="the-discount-method">The discount method</h3>
+<p>Division 115 allows eligible taxpayers to reduce discount capital gains <strong><em>after</em></strong> applying allowable capital losses. The discount method is available where the taxpayer held a CGT asset for <strong><em>at least 12 months</em></strong> (<em>n.b.:</em> exclude acquisition day and the day of the CGT event when counting the 12 months).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Entity</th>
+<th style="text-align: right;">General discount percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Eligible individuals</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eligible trusts</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Complying superannuation funds</td>
+<td style="text-align: right;">33⅓%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Companies</td>
+<td style="text-align: right;">0%</td>
+</tr>
+</tbody>
+</table>
+<p>Some restrictions:</p>
+<ul>
+<li><p>The discount does not apply to a capital loss.</p></li>
+<li><p>A gain calculated using the historical indexation method cannot also receive the discount.</p></li>
+<li><p>Some events and assets have specific restrictions; trust and partnership arrangements have additional rules.</p></li>
+<li><p>Foreign or temporary residency may restrict access to the full discount, and individuals may be eligible for an additional affordable housing discount of up to 10 percentage points under the applicable legislation.</p></li>
+</ul>
+</section>
+<section id="the-historical-indexation-method" class="level3">
+<h3 class="anchored" data-anchor-id="the-historical-indexation-method">The historical indexation method</h3>
+<p>For eligible assets acquired at or before 11:45 am (ACT legal time) on 21 September 1999 and held for at least 12 months, indexation may increase eligible cost-base expenditure to reflect inflation up to the September 1999 quarter.</p>
+<p>The historical CPI indexation factor is:</p>
+<p><span class="math display">\[
+I_q = \max\left(1,\operatorname{round}_{3}\left(\frac{68.7}{\mathrm{CPI}_q}\right)\right)
+\]</span></p>
+<p>where (_q) denotes the historical ATO CPI for the quarter of the relevant expenditure, and the factor is rounded to three decimal places, rounding up where the fourth decimal place is 5 or more.</p>
+<p>The September 1999 historical CPI is 68.7. Calculate the factor for each eligible expenditure incurred by the cutoff, using the applicable expenditure quarter rather than automatically applying the acquisition-date factor to the entire cost base. Third-element costs and expenditure incurred after the cutoff are not indexed. Indexation cannot be used to calculate a capital loss.</p>
+<p>See the <a href="https://www.ato.gov.au/forms-and-instructions/guide-to-capital-gains-tax-2025/appendixes/appendix-2-consumer-price-index-cpi">ATO historical CPI table</a>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Compare historical indexation and discount
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An Australian-resident individual acquired an eligible asset for $100,000 in the September 1990 quarter (historical CPI 57.5) and disposed of it before 1 July 2027 for $150,000. Assume there are no other costs or capital losses and the individual qualifies for the 50% discount.</p>
+<p><span class="math display">\[
+I = \frac{68.7}{57.5} \approx 1.195
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: right;">Indexation method</th>
+<th style="text-align: right;">Discount method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Capital proceeds</td>
+<td style="text-align: right;">$150,000</td>
+<td style="text-align: right;">$150,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Relevant cost base</td>
+<td style="text-align: right;">($119,500)</td>
+<td style="text-align: right;">($100,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gain before discount</td>
+<td style="text-align: right;">$30,500</td>
+<td style="text-align: right;">$50,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CGT discount</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">($25,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Net capital gain</td>
+<td style="text-align: right;"><strong>$30,500</strong></td>
+<td style="text-align: right;"><strong>$25,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In this example, the discount method produces a lower net capital gain. If other current-year or carried-forward capital losses are available, the comparison may change.</p>
+</div>
+</div>
+</div>
+<p><strong>Further reading:</strong> <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/calculating-your-cgt/how-to-calculate-your-cgt">ATO — How to calculate your CGT</a> · <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/cgt-discount">ATO — CGT discount</a> · <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/calculating-your-cgt/cost-base-of-asset/indexing-the-cost-base">ATO — Indexing the cost base</a>.</p>
+</section>
+</section>
+<section id="calculating-the-net-capital-gain-and-additional-income-tax" class="level2">
+<h2 class="anchored" data-anchor-id="calculating-the-net-capital-gain-and-additional-income-tax">Calculating the net capital gain and additional income tax</h2>
+<section id="applying-capital-losses" class="level3">
+<h3 class="anchored" data-anchor-id="applying-capital-losses">Applying capital losses</h3>
+<p>Capital losses generally cannot reduce ordinary income, such as salary, wages or rental income. An allowable net capital loss may instead be <strong><em>carried forward</em></strong> to reduce capital gains in future income years, generally without a time limit, subject to applicable conditions.</p>
+<p>Current-year capital losses are applied before unapplied net capital losses from earlier years. Earlier-year net capital losses are generally applied in the order in which they were incurred.</p>
+<p>Where taxpayers have a combination of discountable and non-discountable gains, they can generally choose which gains to reduce with available losses, subject to the restrictions on particular losses. Applying general losses to non-discountable gains first will commonly preserve the benefit of an available discount.</p>
+<p>Losses from collectables can only reduce collectable gains, and losses on personal-use assets are disregarded. Companies and trusts may be subject to additional loss-utilisation rules.</p>
+</section>
+<section id="general-calculation-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="general-calculation-sequence">General calculation sequence</h3>
+<p>Under s 102-5, the general sequence is as follows:</p>
+<ol type="1">
+<li>Determine the capital gains and allowable losses for the income year after applying relevant exemptions and asset-specific calculation rules.</li>
+<li>Reduce capital gains by allowable capital losses incurred during the current income year.</li>
+<li>Apply eligible carried-forward net capital losses.</li>
+<li>Reduce remaining eligible discount capital gains by the relevant discount percentage.</li>
+<li>Apply any remaining eligible small business CGT concessions.</li>
+<li>Include the resulting net capital gain in assessable income.</li>
 </ol>
-<ul>
-<li>For an income-producing property acquired on or after 7:30 pm 13 May 1997, its cost base must be reduced by the accumulated Div 43 claims made since acquisition. If before, no need to reduce. Deduction = 2.5% pa of the original construction cost of the building (=capital work 40-year allowance).</li>
-<li>In other words, applies only if: Income-producing CGT building AND acquired on/after 13 May 1997 AND previous Div 43 claimed in taxpayer’s tax return.</li>
-</ul></li>
-</ul>
-</section>
-<section id="the-discount-method" class="level2">
-<h2 class="anchored" data-anchor-id="the-discount-method">The Discount Method</h2>
-<section id="the-2026-reform" class="level3">
-<h3 class="anchored" data-anchor-id="the-2026-reform">The 2026 Reform</h3>
-<div class="reference-note">
-<p>The <em>Treasury Laws Amendment (Tax Reform No.&nbsp;1) Act 2026</em> received Royal Assent on 26 June 2026. Its main CGT changes apply from <strong>1 July 2027</strong>. Until then, the existing discount rules continue to apply.</p>
+<p>The small business 15-year exemption operates before applying losses and discounts to that exempt gain. Certain other transactions also require special treatment.</p>
+<p>If allowable losses exceed gains, there is no net capital gain and the unused allowable losses are carried forward, subject to the relevant restrictions (s 102-10).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Allocation of capital losses
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Assume an eligible individual has a discountable gain of $20,000, a non-discountable gain of $10,000 and a general allowable capital loss of $8,000.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: right;">Loss against non-discountable gain</th>
+<th style="text-align: right;">Loss against discountable gain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Non-discountable gain after loss</td>
+<td style="text-align: right;">$2,000</td>
+<td style="text-align: right;">$10,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Discountable gain after loss</td>
+<td style="text-align: right;">$20,000</td>
+<td style="text-align: right;">$12,000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CGT discount (50%)</td>
+<td style="text-align: right;">($10,000)</td>
+<td style="text-align: right;">($6,000)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Net capital gain</td>
+<td style="text-align: right;"><strong>$12,000</strong></td>
+<td style="text-align: right;"><strong>$16,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The first allocation produces a $4,000 lower net capital gain. The difference is a reduction in assessable income, not a $4,000 reduction in tax payable.</p>
+</div>
+</div>
 </div>
 </section>
-<section id="existing-cgt-discount-rules" class="level3">
-<h3 class="anchored" data-anchor-id="existing-cgt-discount-rules">Existing CGT discount rules</h3>
-<ul>
-<li><p>Under the rules applying before 1 July 2027, if a CGT asset is held for <strong>12 months or more</strong>, the Australian Taxation Office (ATO) allows eligible individuals and trusts to discount to 50% the capital gain (proceeds minus cost base) <strong><em>after</em></strong> applying capital losses. Exclude the day of acquisition and the day of the CGT event when counting the 12 months.</p></li>
-<li><p>A complying superannuation fund may generally apply a <strong>33⅓%</strong> discount.</p></li>
-<li><p>Companies are not eligible for the CGT discount.</p></li>
-<li><p>Other conditions, including residency and asset type, can affect eligibility.</p></li>
-</ul>
-</section>
-<section id="changes-from-1-july-2027" class="level3">
-<h3 class="anchored" data-anchor-id="changes-from-1-july-2027">Changes from 1 July 2027</h3>
-<ul>
-<li><p>From 1 July 2027, the general 50% discount is replaced by <strong>cost-base indexation</strong> for relevant gains of individuals, trusts and partnerships.</p></li>
-<li><p>A <strong>30% minimum tax</strong> may also apply to relevant capital gains of Australian-resident individuals, including gains flowing through certain trusts and partnerships. Indexation adjusts eligible cost-base elements for inflation; the third element, which includes certain ownership costs, is excluded.</p></li>
-</ul>
-<section id="exception-for-qualifying-new-dwellings-and-affordable-housing" class="level4">
-<h4 class="anchored" data-anchor-id="exception-for-qualifying-new-dwellings-and-affordable-housing">Exception for qualifying new dwellings and affordable housing</h4>
-<div class="reference-note">
-<ul>
-<li><p>For a CGT event on or after 1 July 2027 relating to a <strong>qualifying new residential dwelling</strong>, the 50% discount remains available. The existing discount for qualifying affordable housing, which can be up to 60%, is also preserved. Investors in qualifying new builds may choose either the 50% discount or the new indexation and minimum-tax treatment, subject to the statutory eligibility rules.</p></li>
-<li><p>The discount is therefore not removed from all existing property gains: gains accrued before 1 July 2027 retain their pre-reform treatment under transitional rules. Assets held across that date may be subject to special cost-base and apportionment rules.</p></li>
-</ul>
+<section id="additional-income-tax-attributable-to-cgt" class="level3">
+<h3 class="anchored" data-anchor-id="additional-income-tax-attributable-to-cgt">Additional income tax attributable to CGT</h3>
+<p>Because CGT forms part of income tax, an individual does not generally pay a fixed percentage of their capital gain as CGT.</p>
+<p>Let (Y) be the individual’s taxable income excluding the net capital gain, (G) their net capital gain and (T()) the applicable ordinary resident income tax calculation for the selected income year. Then the additional income tax, excluding offsets and Medicare, is:</p>
+<p><span class="math display">\[
+\Delta T = T(Y + G) - T(Y)
+\]</span></p>
+<p>The net capital gain may span multiple marginal tax brackets; therefore, multiplying the entire gain by a single marginal tax rate does not necessarily produce the correct estimate.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<div class="reference-note">
-<p><strong>Official sources</strong> <a href="https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/original/epub/OEBPS/document_1/document_1.html">Treasury Laws Amendment (Tax Reform No.&nbsp;1) Act 2026</a> · <a href="https://treasury.gov.au/policy-topics/taxation/budget2026-27">Treasury summary of the 2026–27 Budget tax changes</a></p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Additional income tax in 2025–26
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>An Australian-resident individual has taxable income of $125,000 excluding a net capital gain of $20,000. Total taxable income becomes $145,000.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: right;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tax on $125,000</td>
+<td style="text-align: right;">$28,288</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tax on $145,000</td>
+<td style="text-align: right;">$34,988</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Additional income tax</td>
+<td style="text-align: right;"><strong>$6,700</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The first $10,000 of the net capital gain falls within the 30% bracket and the next $10,000 falls within the 37% bracket. This example excludes offsets, Medicare levy and Medicare levy surcharge.</p>
+</div>
+</div>
+</div>
+<p>Source: <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents">ATO — Australian resident income tax rates</a>.</p>
+</section>
+<section id="treatment-by-entity-type" class="level3">
+<h3 class="anchored" data-anchor-id="treatment-by-entity-type">Treatment by entity type</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Entity</th>
+<th style="text-align: left;">General treatment under the existing rules</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Net capital gain included in assessable income; resident progressive tax rates ordinarily apply</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Company</td>
+<td style="text-align: left;">Net capital gain included in assessable income; applicable company tax rate, with no general CGT discount</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trust</td>
+<td style="text-align: left;">Capital gains may be attributed to beneficiaries under the applicable trust taxation rules; discount treatment depends on the circumstances</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Partnership</td>
+<td style="text-align: left;">Partners generally determine their respective CGT outcomes from interests in partnership assets; individual circumstances may differ</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Complying superannuation fund</td>
+<td style="text-align: left;">The fund may qualify for a 33⅓% discount; applicable tax treatment depends on the fund and relevant circumstances</td>
+</tr>
+</tbody>
+</table>
+<p>The individual income-tax example and calculator estimate do not determine tax payable for trusts, partnerships, companies or superannuation funds.</p>
+<p><strong>Further reading:</strong> <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/Calculating-your-CGT/Using-capital-losses-to-reduce-capital-gains/">ATO — Using capital losses to reduce capital gains</a> · <a href="https://www.ato.gov.au/law/view/document?DocNum=0215000027&amp;FullDocument=true&amp;PiT=20250701000001">ATO — Guide to capital gains tax 2026</a>.</p>
+</section>
+</section>
+<section id="cgt-concessions-and-rollovers" class="level2">
+<h2 class="anchored" data-anchor-id="cgt-concessions-and-rollovers">CGT concessions and rollovers</h2>
+<p>An exemption disregards a gain or loss, while a concession may reduce, disregard or defer a gain if its conditions are satisfied. A rollover generally allows the recognition of a gain or loss to be deferred or otherwise modified under a specific legislative provision.</p>
+<section id="small-business-cgt-concessions" class="level3">
+<h3 class="anchored" data-anchor-id="small-business-cgt-concessions">Small business CGT concessions</h3>
+<p>Division 152 provides four principal concessions for eligible gains from active assets:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Concession</th>
+<th style="text-align: left;">Subdivision</th>
+<th style="text-align: left;">General effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">15-year exemption</td>
+<td style="text-align: left;">152-B</td>
+<td style="text-align: left;">Disregards an eligible capital gain in full</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">50% active asset reduction</td>
+<td style="text-align: left;">152-C</td>
+<td style="text-align: left;">Reduces an eligible remaining capital gain by 50%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Retirement exemption</td>
+<td style="text-align: left;">152-D</td>
+<td style="text-align: left;">Disregards eligible gains subject to conditions and a lifetime limit of $500,000 per individual</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Small business roll-over</td>
+<td style="text-align: left;">152-E</td>
+<td style="text-align: left;">Defers eligible gains subject to the relevant replacement or improvement rules and subsequent CGT events</td>
+</tr>
+</tbody>
+</table>
+<p>Eligibility generally involves satisfying the basic conditions in s 152-10 and the active asset test. Among the eligible-entity pathways are the CGT small business entity aggregated turnover threshold of less than $2 million and the maximum net asset value test of no more than $6 million. Additional conditions apply, including for certain shares and trust interests.</p>
+<p>The 15-year exemption, where available, takes priority before ordinary losses and discounts are applied to the exempt gain. Otherwise, apply losses and any available CGT discount before the 50% active asset reduction and relevant retirement exemption or rollover, subject to statutory requirements.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Combined concessions
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An eligible individual makes a $40,000 gain on an active business asset and has a $8,000 allowable general capital loss. Assume they qualify for both the general CGT discount and the small business 50% active asset reduction, but not the 15-year exemption.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: right;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Capital gain</td>
+<td style="text-align: right;">$40,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Less: capital loss</td>
+<td style="text-align: right;">($8,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Remaining gain</td>
+<td style="text-align: right;">$32,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Less: 50% CGT discount</td>
+<td style="text-align: right;">($16,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Less: 50% active asset reduction</td>
+<td style="text-align: right;">($8,000)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Remaining capital gain before any other concession</td>
+<td style="text-align: right;"><strong>$8,000</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </section>
-</section>
-</section>
-<section id="the-indexation-method" class="level2">
-<h2 class="anchored" data-anchor-id="the-indexation-method">The Indexation Method</h2>
-<p>For eligible assets acquired before 11:45 am AEST on 21 September 1999 and held for at least 12 months, compare the indexed gain with any available discount method. For each eligible cost, divide the September 1999 CPI (68.7 in the historical series) by the CPI for the quarter the cost was incurred. Round the factor to three decimals, with a minimum of one. Ownership costs are not indexed. Indexation cannot create a capital loss.</p>
-<p>Please visit the ATO’s <a href="https://www.ato.gov.au/tax-rates-and-codes/consumer-price-index">website</a> to consult the applicable CPI rate.</p>
-</section>
-<section id="cgt-consequences-of-death" class="level2">
-<h2 class="anchored" data-anchor-id="cgt-consequences-of-death">CGT Consequences of Death</h2>
-<p>Under section 128-15, CGT assets bequeathed in the decease’s will have CGT consequences for its beneficiaries.</p>
+<section id="cgt-rollovers" class="level3">
+<h3 class="anchored" data-anchor-id="cgt-rollovers">CGT rollovers</h3>
+<p>Rollovers are available only when the requirements of the relevant provision are met. Common examples include:</p>
 <ul>
-<li><p><strong>Deemed Acquisition Date and Value</strong></p>
-<ul>
-<li><p>Inherited pre-CGT assets: deemed acquired on the date of death at their market value</p></li>
-<li><p>Inherited post-CGT assets: deemed acquired on the date that the deceased originally acquired the asset at cost base or reduced cost base</p></li>
-<li><p>Beneficiaries will consequently inherit the characteristics of those assets (i.e.&nbsp;collectable, personal use, etc.), but different rules apply regarding the deceased’s main residence</p></li>
-</ul></li>
-<li><p><strong>Disposal of Inherited CGT Assets</strong></p>
-<ul>
-<li><p>If an inherited pre-CGT asset is disposed of within 12 months of the date of death, the beneficiary does not benefit from indexation or the 50% discount, as the deemed acquisition date is the date of death.</p></li>
-<li><p>If an inherited post-CGT asset is disposed of within 12 months from the date the deceased originally acquired the asset, then the beneficiary does not benefit from indexation and/or discount</p></li>
-</ul></li>
+<li>Transfers to a wholly-owned company under relevant provisions of Division 122.</li>
+<li>Involuntary disposal of an asset and acquisition of a qualifying replacement asset under Subdivision 124-B.</li>
+<li>Scrip-for-scrip rollover for eligible corporate acquisitions under Subdivision 124-M.</li>
+<li>Eligible transfers following a marriage or relationship breakdown under Subdivision 126-A.</li>
+<li>Small business restructure rollover under Subdivision 328-G.</li>
 </ul>
-<div class="reference-note">
-<p>Further details and official requirements are published on the ATO’s <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax">website</a>.</p>
+<p>The small business restructure rollover is distinct from the Division 152 small business CGT concessions. It can apply to eligible entities with aggregated turnover of less than $10 million, subject to conditions including a genuine restructure of an ongoing business and preservation of ultimate economic ownership, with specific exceptions. Depending on the applicable rules, it may extend to active CGT assets, trading stock, revenue assets and depreciating assets.</p>
+<p>A rollover does not necessarily eliminate the tax permanently; the historical cost or deferred amount may affect a later CGT event.</p>
+<p><strong>Further reading:</strong> <a href="https://www.ato.gov.au/businessCGT">ATO — Small business CGT concessions</a> · <a href="https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/concessions-offsets-and-rebates/small-business-restructure-roll-over">ATO — Small business restructure rollover</a> · <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/cgt-events/involuntary-disposal-of-a-cgt-asset">ATO — Involuntary disposals</a>.</p>
+</section>
+</section>
+<section id="special-circumstances" class="level2">
+<h2 class="anchored" data-anchor-id="special-circumstances">Special circumstances</h2>
+<section id="inherited-assets-and-deceased-estates" class="level3">
+<h3 class="anchored" data-anchor-id="inherited-assets-and-deceased-estates">Inherited assets and deceased estates</h3>
+<p>Division 128 governs the CGT treatment of assets following an individual’s death. Under s 128-10, a capital gain or loss resulting from death is generally disregarded, subject to special exceptions such as CGT event K3.</p>
+<p>Under s 128-15, a legal personal representative or beneficiary generally acquires an inherited asset on the date the deceased died. The initial cost base and the holding period for the existing CGT discount depend on the asset’s circumstances.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Circumstance</th>
+<th style="text-align: left;">Asset acquired by deceased before 20 September 1985</th>
+<th style="text-align: left;">Asset acquired by deceased on or after 20 September 1985</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">General acquisition date by beneficiary</td>
+<td style="text-align: left;">Date of death</td>
+<td style="text-align: left;">Date of death</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">General first element of cost base</td>
+<td style="text-align: left;">Market value at date of death</td>
+<td style="text-align: left;">Deceased’s cost base at date of death</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">General starting point for discount holding-period test</td>
+<td style="text-align: left;">Date of death</td>
+<td style="text-align: left;">Deceased’s original acquisition date</td>
+</tr>
+</tbody>
+</table>
+<p>There are important exceptions, including for certain dwellings and other specific assets. The first element of the reduced cost base must also be determined under s 128-15.</p>
+<p>For historical indexation, different acquisition rules can apply where the deceased died before 21 September 1999. If the deceased died on or after that date, the beneficiary generally cannot use the historical indexation method, even if the deceased acquired the asset before the cutoff.</p>
+<p>Unused net capital losses of the deceased do not generally transfer to their beneficiaries or the legal personal representative.</p>
+<section id="inherited-dwellings" class="level4">
+<h4 class="anchored" data-anchor-id="inherited-dwellings">Inherited dwellings</h4>
+<p>An inherited dwelling may qualify for full or partial exemption under ss 118-195 and 118-200.</p>
+<p>In certain circumstances, a full exemption is available where an inherited dwelling is disposed of and settlement occurs within two years of the deceased’s death, including dwellings that were pre-CGT assets of the deceased or qualifying main residences not being used to produce assessable income immediately before death. Other conditions, eligible occupancy arrangements and residency restrictions apply. The Commissioner may allow an extension in appropriate circumstances.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Example — Inherited shares
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An individual inherits investment shares from their parent, who acquired the shares in 2010 for $25,000. Assume this is the parent’s cost base at death, there are no additional costs and no special exceptions apply.</p>
+<p>The parent dies in September 2025. The beneficiary sells the shares in January 2026 for $40,000.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: right;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Capital proceeds</td>
+<td style="text-align: right;">$40,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inherited cost base</td>
+<td style="text-align: right;">($25,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Capital gain</td>
+<td style="text-align: right;">$15,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">50% discount, assuming eligibility and no losses</td>
+<td style="text-align: right;">($7,500)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Net capital gain</td>
+<td style="text-align: right;"><strong>$7,500</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Although the beneficiary held the shares for less than 12 months after death, the deceased’s original acquisition date can be used for the existing discount holding-period test.</p>
+</div>
+</div>
+</div>
+<p><strong>Further reading:</strong> <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/inherited-assets-and-capital-gains-tax/how-cgt-applies-to-inherited-assets">ATO — CGT and inherited assets</a> · <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/inherited-assets-and-capital-gains-tax/inherited-property-and-cgt">ATO — Inherited property and CGT</a>.</p>
+</section>
+</section>
+<section id="shares-etfs-and-managed-funds" class="level3">
+<h3 class="anchored" data-anchor-id="shares-etfs-and-managed-funds">Shares, ETFs and managed funds</h3>
+<p>A disposal of shares or investment units can trigger CGT event A1. Each acquired parcel may have a different cost base, acquisition date and discount eligibility. Dividend or distribution reinvestment plans generally create additional parcels that should be recorded.</p>
+<p>Managed funds and ETFs can also attribute capital gains to investors without the investor selling their units. Non-assessable distributions and attribution-managed investment trust (AMIT) cost-base adjustments may require increases or reductions to cost bases. Investors should retain the annual tax statements and transaction records.</p>
+<p>Source: <a href="https://www.ato.gov.au/law/view/document?DocNum=0215000040&amp;FullDocument=true&amp;PiT=20260701000001">ATO — Personal investors guide to capital gains tax 2026</a>.</p>
+</section>
+<section id="crypto-assets" class="level3">
+<h3 class="anchored" data-anchor-id="crypto-assets">Crypto assets</h3>
+<p>Crypto assets held as investments generally fall within the CGT regime. Examples of potential disposal events include selling cryptocurrency for Australian dollars, exchanging one crypto asset for another and using crypto to purchase goods or services.</p>
+<p>An exchange may trigger CGT even when no Australian dollars are received. Determine the relevant value in Australian dollars. The fact that an asset is held for personal enjoyment does not automatically establish that it qualifies as a personal-use asset; the actual purpose and use of crypto holdings matter. Business and other income-tax rules may also apply.</p>
+<p>Source: <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/crypto-asset-investments/how-to-work-out-and-report-cgt-on-crypto">ATO — How to work out and report CGT on crypto</a>.</p>
+</section>
+<section id="joint-ownership" class="level3">
+<h3 class="anchored" data-anchor-id="joint-ownership">Joint ownership</h3>
+<p>Under s 108-7, individuals holding assets as joint tenants are generally treated for CGT purposes as owning equal interests as tenants in common. Tenants in common may instead hold different ownership proportions.</p>
+<p>Each owner ordinarily determines their own share of proceeds, cost base and capital gain or loss. For example, two equal owners of an asset producing a $30,000 capital gain would ordinarily each have a $15,000 gain before their own losses, discounts and other relevant adjustments. One calculator session should represent one taxpayer’s transactions.</p>
+<p>Source: <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/Acquiring-CGT-assets/">ATO — Acquiring CGT assets</a>.</p>
+</section>
+<section id="tax-residency" class="level3">
+<h3 class="anchored" data-anchor-id="tax-residency">Tax residency</h3>
+<p>Australian tax residents generally consider CGT on assets in Australia and overseas, subject to applicable exceptions. Foreign and temporary residents are generally subject to Australian CGT on taxable Australian property, such as Australian real property and certain interests in it.</p>
+<p>Residency changes may trigger specific CGT events, and foreign or temporary residency may limit discount eligibility or access to the main residence exemption. Withholding on disposals of Australian real property is a separate mechanism from determining the ultimate capital gain and tax liability.</p>
+<p>Source: <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/your-residency-status-and-cgt">ATO — Your residency status and CGT</a>.</p>
+</section>
+</section>
+<section id="the-2026-reform" class="level2">
+<h2 class="anchored" data-anchor-id="the-2026-reform">The 2026 CGT reform</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Changes applying from 1 July 2027
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The reforms described in this section are enacted legislation but generally apply to relevant gains accruing on or after 1 July 2027. They are outside the income years supported by the calculator.</p>
+</div>
+</div>
+<section id="legislative-developments" class="level3">
+<h3 class="anchored" data-anchor-id="legislative-developments">Legislative developments</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Development</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">20 September 1985</td>
+<td style="text-align: left;">Introduction of Australia’s CGT regime</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">September 1999</td>
+<td style="text-align: left;">Introduction of the discount regime and freezing of historical cost-base indexation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">26 June 2026</td>
+<td style="text-align: left;">Royal Assent to the <em>Treasury Laws Amendment (Tax Reform No.&nbsp;1) Act 2026</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2 December 2026</td>
+<td style="text-align: left;">Royal Assent to the <em>Treasury Laws Amendment (Tax Reform No.&nbsp;3) Act 2026</em>, including further CGT adjustments in Schedule 4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1 July 2027</td>
+<td style="text-align: left;">Main date of application of the new CGT arrangements</td>
+</tr>
+</tbody>
+</table>
+<p>Schedule 4 of the Tax Reform No.&nbsp;3 Act commenced on 1 January 2027. Commencement of legislative amendments does not mean that all substantive CGT changes apply to disposals in the 2026–27 income year.</p>
+</section>
+<section id="main-changes" class="level3">
+<h3 class="anchored" data-anchor-id="main-changes">Main changes</h3>
+<p>For relevant gains accruing on or after 1 July 2027, the general changes include:</p>
+<ul>
+<li><strong>Replacement of the general 50% discount</strong> for relevant capital gains of resident individuals, trusts and partnerships with <strong>cost-base indexation</strong>.</li>
+<li>A <strong>minimum 30% tax</strong> on certain net capital gains of individuals, including relevant indirect gains.</li>
+<li>Inclusion of relevant post-transition gains on formerly pre-CGT assets, while preserving the exclusion of qualifying gains accrued before the transition date.</li>
+</ul>
+<p>The minimum tax is not a universal flat rate on all asset sales or all capital gains. Its application depends on the statutory rules, exemptions, calculation of the relevant net gain and the taxpayer’s circumstances. The existing CGT event framework and main residence exemption remain in place.</p>
+</section>
+<section id="transitional-arrangements" class="level3">
+<h3 class="anchored" data-anchor-id="transitional-arrangements">Transitional arrangements</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Asset circumstances</th>
+<th style="text-align: left;">Broad general treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Acquired and disposed of before 1 July 2027</td>
+<td style="text-align: left;">Existing rules</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Held before 1 July 2027 and disposed of afterwards</td>
+<td style="text-align: left;">Pre-transition and post-transition components are generally subject to their respective rules</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Acquired on or after 1 July 2027</td>
+<td style="text-align: left;">New arrangements, where applicable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pre-CGT asset held across 1 July 2027</td>
+<td style="text-align: left;">Qualifying pre-transition gains remain disregarded; subsequent gains may be subject to the new rules</td>
+</tr>
+</tbody>
+</table>
+<p>The transition may require determining an asset’s value immediately before 1 July 2027 or applying an available statutory apportionment method. Special acquisition-time, rollover, residency and deferral rules can modify the calculation. The treatment of unrealised gains across the transition is not a universal requirement to pay tax on 1 July 2027.</p>
+</section>
+<section id="new-residential-dwellings-and-affordable-housing" class="level3">
+<h3 class="anchored" data-anchor-id="new-residential-dwellings-and-affordable-housing">New residential dwellings and affordable housing</h3>
+<p>Qualifying new residential dwellings and qualifying affordable housing can be subject to special rules under which eligible taxpayers may choose to retain the existing discount treatment. The additional affordable housing discount may continue to apply where the statutory requirements are met.</p>
+<p>These exceptions depend on the definition of a qualifying asset, the taxpayer’s circumstances and the choices available under the enacted legislation. They do not apply automatically to every newly constructed property.</p>
+<p>The ATO continues to issue guidance on the operation of the new rules. The reform overview should be reconsidered as further guidance is released, particularly before extending the calculator to the 2027–28 income year.</p>
+<p><strong>Official sources:</strong> <a href="https://www.legislation.gov.au/C2026A00049/latest">Tax Reform No.&nbsp;1 Act 2026</a> · <a href="https://www.legislation.gov.au/C2026A00112/latest">Tax Reform No.&nbsp;3 Act 2026</a> · <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform">ATO — Capital gains tax reform</a> · <a href="https://treasury.gov.au/policy-topics/taxation/budget2026-27">Australian Treasury — Budget 2026–27 tax measures</a>.</p>
+</section>
+</section>
+<section id="record-keeping" class="level2">
+<h2 class="anchored" data-anchor-id="record-keeping">Record keeping</h2>
+<p>Taxpayers should retain the evidence necessary to determine each asset’s CGT treatment, including:</p>
+<ul>
+<li>Purchase and sale contracts, dates, consideration and transaction statements.</li>
+<li>Brokerage, stamp duty, legal fees and selling costs.</li>
+<li>Eligible ownership and capital improvement expenditure.</li>
+<li>Capital works deductions, valuation reports and relevant exchange rates.</li>
+<li>Fund distribution statements, capital returns and cost-base adjustments.</li>
+<li>Prior-year capital losses and evidence supporting exemptions, discounts and rollovers.</li>
+</ul>
+<p>CGT records generally need to be retained throughout ownership and for at least five years after the relevant CGT event. Records establishing carried-forward losses may need to be retained longer, including after the loss has been applied, according to the ATO’s applicable retention requirements.</p>
+<p>Source: <a href="https://www.ato.gov.au/Individuals/Capital-gains-tax/Acquiring-CGT-assets/">ATO — Acquiring CGT assets and keeping records</a>.</p>
+</section>
+<section id="legislation-and-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="legislation-and-further-reading">Legislation and further reading</h2>
+<section id="legislation" class="level3">
+<h3 class="anchored" data-anchor-id="legislation">Legislation</h3>
+<ul>
+<li><a href="https://www.legislation.gov.au/C2004A05138/latest">Income Tax Assessment Act 1997 (Cth)</a> — in particular Parts 3-1 and 3-3.</li>
+<li><a href="https://www.legislation.gov.au/C2026A00049/latest">Treasury Laws Amendment (Tax Reform No.&nbsp;1) Act 2026 (Cth)</a>.</li>
+<li><a href="https://www.legislation.gov.au/C2026A00112/latest">Treasury Laws Amendment (Tax Reform No.&nbsp;3) Act 2026 (Cth)</a>.</li>
+</ul>
+</section>
+<section id="australian-taxation-office" class="level3">
+<h3 class="anchored" data-anchor-id="australian-taxation-office">Australian Taxation Office</h3>
+<ul>
+<li><a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax">Capital gains tax</a>.</li>
+<li><a href="https://www.ato.gov.au/law/view/document?DocNum=0215000027&amp;FullDocument=true&amp;PiT=20250701000001">Guide to capital gains tax 2026</a>.</li>
+<li><a href="https://www.ato.gov.au/law/view/document?DocNum=0215000040&amp;FullDocument=true&amp;PiT=20260701000001">Personal investors guide to capital gains tax 2026</a>.</li>
+<li><a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents">Australian resident tax rates</a>.</li>
+<li><a href="https://www.ato.gov.au/forms-and-instructions/guide-to-capital-gains-tax-2025/appendixes/appendix-2-consumer-price-index-cpi">Historical Consumer Price Index</a>.</li>
+<li><a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform">Capital gains tax reform</a>.</li>
+</ul>
+<p><a href="https://nicolasmoinard-cgt-calculator.share.connect.posit.cloud/" class="btn btn-primary">Return to the Australian CGT calculator</a></p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -601,7 +1557,7 @@ Less: CGT Discount</em></p>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/nicolasmoinard\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

@@ -11,6 +11,8 @@ format: html
 [Queensland University of Technology (QUT), Brisbane]{.organisation}\
 [Jul 2024 – Jul 2027 \| International Merit Scholarship]{.entry-date}
 
+- [**Honours Research Project**]{.underline} — *The Informational Value of Goodwill Impairment Sensitivity Disclosures: Evidence from Australia*. I examine whether the presence and severity of warnings in ASX-listed firms’ sensitivity disclosures are associated with subsequent goodwill impairments, and whether the relationship between reported goodwill and share prices differs between firms with and without warnings (completion due in July 2027)
+
 - Graduated with Distinction for the Bachelor of Business (Accounting) - July 2026
 
 - *Courses*: Financial Accounting, Management Accounting, Company Accounting, Taxation, Audit & Assurance, Business Law, Corporations Law, Business Analytics, Fundamentals of Finance, Qualitative and Quantitative Research Methods
@@ -39,9 +41,9 @@ format: html
 
   - Calculate a range of financial ratios for a client, compare these against the budget, investigate and explain variances and prepare a one-page financial dashboard for presentation to a client.
 
-- [**Research Project**]{.underline} — *The Informational Value of Goodwill Impairment Sensitivity Disclosures: Evidence from Australia*. I examine whether the presence and severity of warnings in ASX-listed firms’ sensitivity disclosures are associated with subsequent goodwill impairments, and whether the relationship between reported goodwill and share prices differs between firms with and without warnings.
-
 - *Achievements & Extra-curriculars*:
+
+  - University Medal Recipient 2026
 
   - Chartered Accountants Australia and New Zealand Prize 2025
 
@@ -164,7 +166,7 @@ Under QUT's Work-Integrated Learning Program, I gained hands-on exposure in prep
 ### Vice-President
 
 [QUT Accountancy Students' Association]{.organisation}\
-[Nov 2024–Now]{.entry-date}
+[Nov 2024 – Now]{.entry-date}
 
 - Strengthening and expanding partnerships with 24+ corporate sponsors, ensuring long-term engagement and value for both sides
 
@@ -181,7 +183,7 @@ Under QUT's Work-Integrated Learning Program, I gained hands-on exposure in prep
 ### AMEP Tutor
 
 [TAFE Brisbane]{.organisation}\
-[Feb–May 2023]{.entry-date}
+[Feb – May 2023]{.entry-date}
 
 - Provided in-class education support for humanitarian migrants in ESL language development
 
@@ -197,4 +199,3 @@ Under QUT's Work-Integrated Learning Program, I gained hands-on exposure in prep
 ## References
 
 *Available on demand*
-

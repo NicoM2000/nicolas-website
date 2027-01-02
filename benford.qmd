@@ -11,7 +11,7 @@ resources:
 I built this Shiny app to explore a question auditors face when reviewing thousands of transactions. **Which amounts deserve a closer look?** The detector compares the digits in a column of amounts with the frequencies predicted by Benford’s law.
 
 ::: benford-actions
-[Open the detector →](https://nicom2000.shinyapps.io/benford/){.launch-detector target="_blank" rel="noopener"} [Download sample ledger](examples/Ledger.csv){download="Ledger.csv"} [CSV · 10,000 transactions]{.sample-meta}
+[Open the detector →](https://nicolasmoinard-benford.share.connect.posit.cloud/){.launch-detector target="_blank" rel="noopener"} [Download sample ledger](examples/Ledger.csv){download="Ledger.csv"} [CSV · 10,000 transactions]{.sample-meta}
 :::
 
 ## What is Benford’s law?
@@ -114,7 +114,7 @@ function(el, x, series) {
 
 ## Try the sample ledger
 
-1.  [Download the CSV](examples/Ledger.csv){download="Ledger.csv"} and [open the Shiny app](https://nicom2000.shinyapps.io/benford/){target="_blank" rel="noopener"}.
+1.  [Download the CSV](examples/Ledger.csv){download="Ledger.csv"} and [open the Shiny app](https://nicolasmoinard-benford.share.connect.posit.cloud/){target="_blank" rel="noopener"}.
 2.  Choose the file and select `Original_AUD` as the amount column. Review the first-digit results.
 3.  Switch to `Adjusted_AUD` and compare the frequency of 4 with the expected distribution.
 
